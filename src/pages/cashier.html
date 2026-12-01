@@ -1,150 +1,39 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="铁塔换电收银台演示页，展示套餐选择、协议勾选与支付入口。">
-  <title>铁塔换电APP - 收银台</title>
-  <link rel="stylesheet" href="../assets/css/styles.css">
+  <title>购买套餐</title>
+  <link rel="stylesheet" href="../assets/css/tower.css">
 </head>
 <body>
-  <main class="mobile-page has-bottom-action cashier-page">
-    <div class="topbar">
-      <button class="left" type="button" aria-label="返回导航页" onclick="go('../index.html')">‹</button>
-      购买套餐
-    </div>
-    <section class="section cashier-intro">
-      <div class="cashier-location">
-        为您展示【济南市】地区套餐，<br>如需查看其他地域套餐，请<span>修改我的使用地</span>
-      </div>
-    </section>
-    <section class="section">
-      <div class="chip-row">
-        <div class="filter-label">电池电压</div><div class="chip selected">全部</div>
-        <div class="chip">48V·新国标</div>
-        <div class="chip">60V·电轻摩</div>
-      </div>
-      <div class="chip-row">
-        <div class="filter-label">电池容量</div><div class="chip selected">不限</div>
-        <div class="chip">30Ah</div>
-        <div class="chip">MAX</div>
-      </div>
-      <div class="chip-row">
-        <div class="filter-label">套餐类型</div><div class="chip selected">全部</div>
-        <div class="chip">不限次套餐</div>
-        <div class="chip">次卡套餐</div>
-      </div>
-    </section>
-    <section class="section" id="pkgList">
-      <div
-        class="pkg is-active"
-        data-package-name="900元季卡"
-        data-amount="756"
-        data-original-amount="900"
-        data-period="90天"
-        data-installment="3个月"
-        data-stage-info="每期252元"
-      >
-        <div class="battery-icon">🔋</div>
+  <main class="phone shop">
+    <header class="shop-header">
+      <div class="bar"><a href="../index.html" aria-label="返回">‹</a><h1>购买套餐</h1></div>
+      <p>为您展示【海淀区】地区套餐，<br>如需查看其它地域套餐，请<span>修改我的使用地</span></p>
+      <section class="filters" aria-label="筛选套餐">
+        <div class="filter-panel"><div id="filter-rows"></div></div>
+        <button id="toggle-filters" type="button" aria-expanded="true" aria-controls="filter-rows">收起</button>
+      </section>
+    </header>
+    <section class="packages" id="packages" aria-label="套餐列表"></section>
+    <div id="checkout-slot">
+      <footer>
         <div>
-          <div class="pkg-title">900元季卡</div>
-          <div class="pkg-price">¥756 <span class="old">¥900</span></div><div class="pkg-info">租期：90天</div><div class="pkg-info">电池容量：<span class="capacity">48V30Ah</span></div>
-          <div class="pkg-tags">
-            <span>不限次数</span>
-            <span>租金可退</span>
-            <span>套餐说明</span>
+          <strong id="selected-price"></strong>
+          <div class="agreement">
+            <input id="agree" type="checkbox" aria-labelledby="consent-text package-terms">
+            <span><label id="consent-text" for="agree">请阅读并同意铁塔换电</label><button type="button" id="package-terms">《套餐协议》</button></span>
           </div>
         </div>
-        <div class="pkg-badges">
-          <span class="badge badge-promo">先享后付<br>直降144元</span>
-        </div>
-      </div>
-      <div
-        class="pkg card"
-        data-package-name="济南60天换电套餐（超值推荐）"
-        data-amount="449"
-        data-original-amount="600"
-        data-period="60天"
-        data-installment="36月"
-        data-stage-info="第1期54.45元，第2-36期11.27元"
-      >
-        <div class="battery-icon">🔋</div>
-        <div>
-          <div class="pkg-title">济南60天换电套餐（超值推荐）</div>
-          <div class="pkg-price">¥449 <span class="old">¥600</span></div><div class="pkg-info">租期：60天</div><div class="pkg-info">电池容量：<span class="capacity">48V30Ah</span></div>
-        </div>
-      </div>
-      <div
-        class="pkg card"
-        data-package-name="济南30天换电套餐"
-        data-amount="229"
-        data-original-amount="300"
-        data-period="30天"
-        data-installment="36月"
-        data-stage-info="第1期27.80元，第2-36期5.73元"
-      >
-        <div class="battery-icon">🔋</div>
-        <div>
-          <div class="pkg-title">济南30天换电套餐</div>
-          <div class="pkg-price">¥229 <span class="old">¥300</span></div><div class="pkg-info">租期：30天</div><div class="pkg-info">电池容量：<span class="capacity">48V30Ah</span></div>
-        </div>
-      </div>
-    </section>
-    <div class="bottom-action">
-      <div class="cashier-summary"><strong id="selected-price">¥756</strong><label class="agreement-check">
-        <input type="checkbox" id="agreeCheck">
-        请阅读并同意铁塔换电 <span>《套餐协议》</span>
-      </label></div>
-      <button class="btn btn-primary" id="payBtn" disabled>立即支付</button>
+        <button class="primary" id="continue" disabled>立即支付</button>
+      </footer>
     </div>
   </main>
-  <script src="../assets/js/app.js"></script>
-  <script>
-    const packageCards = Array.from(document.querySelectorAll("#pkgList .pkg"));
-    let selectedCard = packageCards[0];
-    const fixedOrderData = {
-      packageName: "900元季卡",
-      amount: 756,
-      originalAmount: 900,
-      period: "90天",
-      installment: "3个月",
-      stageInfo: "每期252元"
-    };
-
-    function selectPackage(card) {
-      selectedCard = card;
-      packageCards.forEach((item) => item.classList.toggle("is-active", item === card));
-    }
-
-    packageCards.forEach((card) => {
-      card.addEventListener("click", () => selectPackage(card));
-    });
-
-    const agreeCheck = document.getElementById("agreeCheck");
-    const payBtn = document.getElementById("payBtn");
-
-    function syncPayButtonState() {
-      payBtn.disabled = !agreeCheck.checked;
-    }
-
-    agreeCheck.addEventListener("change", syncPayButtonState);
-    window.addEventListener("pageshow", syncPayButtonState);
-    syncPayButtonState();
-
-    payBtn.addEventListener("click", () => {
-      sessionStorage.setItem("mini_payment_kind", "order");
-      saveOrder({
-        packageName: fixedOrderData.packageName,
-        amount: fixedOrderData.amount,
-        originalAmount: fixedOrderData.originalAmount,
-        period: fixedOrderData.period,
-        city: "济南市",
-        orderNo: `2026${Date.now()}`.slice(0, 16),
-        installment: fixedOrderData.installment,
-        stageInfo: fixedOrderData.stageInfo
-      });
-      go("./tower-cashier.html");
-    });
-  </script>
+  <dialog id="package-info" aria-labelledby="package-info-title">
+    <header><h2 id="package-info-title">套餐说明</h2><button type="button" aria-label="关闭套餐说明">×</button></header>
+    <p id="package-description"></p>
+  </dialog>
+  <script src="../assets/js/tower.js"></script>
 </body>
 </html>

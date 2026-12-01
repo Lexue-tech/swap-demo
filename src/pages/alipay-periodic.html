@@ -37,12 +37,12 @@
 <body>
   <main class="page">
     <header class="topbar"><button class="back" type="button" aria-label="返回" onclick="history.back()">‹</button>开通免密支付</header>
-    <section class="hero"><h1>铁塔换电分期</h1><div class="amount"><span>¥</span>252.00</div></section>
+    <section class="hero"><h1>铁塔换电分期</h1><div class="amount"><span>¥</span><b data-payment>252.00</b></div></section>
     <div class="content">
       <div class="toggle-row"><span>开通换电分期自动续费</span><button class="switch" type="button" role="switch" aria-label="开通换电分期自动续费" aria-checked="true"></button></div>
       <section class="details" aria-label="服务详情">
-        <div class="detail"><span class="label">服务详情</span><span>商户将每隔30天，自动从你的支付宝账户扣款252元进行续费。</span></div>
-        <div class="detail"><span class="label">下次扣款</span><span>30天后从支付宝扣 ¥ 252.00</span></div>
+        <div class="detail"><span class="label">服务详情</span><span>商户将每隔30天，自动从你的支付宝账户扣款<span data-payment>252.00</span>元进行续费。</span></div>
+        <div class="detail"><span class="label">下次扣款</span><span>30天后从支付宝扣 ¥ <span data-payment>252.00</span></span></div>
         <div class="detail"><span class="label">支付宝账号</span><span>zhi***@163.com</span></div>
         <div class="detail"><span class="label">商家端账号</span><span>中国铁塔</span></div>
       </section>
@@ -51,7 +51,11 @@
       <button class="pay" type="button">付款并开通</button>
     </div>
   </main>
+  <script src="../assets/js/app.js"></script>
   <script>
+    const order = readOrder();
+    const payment = order.firstPaymentAmount ?? (order.amount ?? 756) / (parseInt(order.installment, 10) || 3);
+    document.querySelectorAll('[data-payment]').forEach(el => { el.textContent = toFixedAmount(payment); });
     const toggle = document.querySelector('.switch');
     const pay = document.querySelector('.pay');
     toggle.addEventListener('click', () => {
@@ -59,7 +63,7 @@
       toggle.setAttribute('aria-checked', String(enabled));
       pay.disabled = !enabled;
     });
-    pay.addEventListener('click', () => { location.href = './order-result.html'; });
+    pay.addEventListener('click', () => { location.href = './order-result.html?state=processing'; });
   </script>
 </body>
 </html>
