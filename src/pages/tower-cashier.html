@@ -25,13 +25,13 @@
   </main>
   <dialog id="payment-sheet" aria-labelledby="sheet-title">
     <div class="sheet-body">
-      <header><h2 id="sheet-title">分期支付</h2><button id="close-sheet" aria-label="关闭">×</button></header>
+      <header><h2 id="sheet-title">履约支付</h2><button id="close-sheet" aria-label="关闭">×</button></header>
       <strong id="sheet-amount"></strong>
       <div class="method">
-        <label><img src="../assets/icons/installment-bill.svg" width="26" height="26" alt="">分期支付<input type="radio" name="method" aria-describedby="plan" checked></label>
-        <p id="plan"><span><strong id="installment-amount"></strong>×<span id="installment-count"></span>期</span><span id="installment-fee"></span></p>
+        <label><img src="../assets/icons/installment-bill.svg" width="26" height="26" alt="">履约支付<input type="radio" name="method" aria-describedby="plan" checked></label>
+        <p id="plan"></p>
       </div>
-      <button id="confirm" class="primary">确认分期支付</button>
+      <button id="confirm" class="primary">立即办理</button>
     </div>
   </dialog>
   <script src="../assets/js/app.js"></script>
