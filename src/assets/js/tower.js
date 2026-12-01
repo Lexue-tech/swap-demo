@@ -13,7 +13,7 @@ function productMarkup(item) {
     <div><h2>${item.name}</h2>
       <div class="price">¥${item.price}
         ${item.original ? `<del>¥${item.original}</del>` : ''}
-        ${item.periods ? '<small>支持分期</small>' : ''}
+        ${item.periods ? '<small>优享换电</small>' : ''}
       </div>
       <div class="spec">租期：${item.days}天　电压：${item.voltage}</div>
     </div></div>
@@ -99,17 +99,17 @@ function initDetail() {
   const open = document.querySelector('#open-sheet');
   if (!item.periods) {
     open.disabled = true;
-    open.textContent = '该套餐不支持分期';
+    open.textContent = '该套餐不支持履约支付';
     return;
   }
   const sheet = document.querySelector('#payment-sheet');
   const serviceFee = item.feePerPeriod * item.periods;
   const amount = item.price + serviceFee;
-  const installment = amount / item.periods;
+  const rentPerPeriod = item.price / item.periods;
+  const installment = rentPerPeriod + item.feePerPeriod;
   document.querySelector('#sheet-amount').textContent = '¥' + item.price.toFixed(2);
-  document.querySelector('#installment-amount').textContent = '¥' + installment.toFixed(2);
-  document.querySelector('#installment-count').textContent = item.periods;
-  document.querySelector('#installment-fee').textContent = `服务费¥${item.feePerPeriod}/期`;
+  document.querySelector('#plan').textContent =
+    `每期金额${installment.toFixed(2)}元（租金${rentPerPeriod.toFixed(2)}元×${item.periods}期，服务费${item.feePerPeriod}元/期）`;
   open.onclick = () => sheet.showModal();
   document.querySelector('#close-sheet').onclick = () => sheet.close();
   sheet.onclick = event => { if (event.target === sheet) sheet.close(); };

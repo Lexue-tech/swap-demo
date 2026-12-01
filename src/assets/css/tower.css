@@ -122,6 +122,5 @@ body:has(dialog[open]) { overflow: hidden; }
 .method input { appearance: none; display: grid; place-items: center; width: 21px; height: 21px; margin: 0 0 0 auto; border: 1px solid #bbb; border-radius: 50%; cursor: pointer; }
 .method input:checked { background: var(--mint); border-color: var(--mint); }
 .method input:checked::after { content: ""; width: 5px; height: 10px; border: solid white; border-width: 0 3px 3px 0; transform: translateY(-1px) rotate(45deg); }
-.method p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; margin-top: 12px; padding: 5px 12px; border: 1px solid #f6a875; border-radius: 4px; background: #fef7f1; color: #f49d64; font-size: 14px; }
-.method p strong { font-size: 16px; }
+.method p { margin-top: 12px; padding: 5px 12px; border: 1px solid #f6a875; border-radius: 4px; background: #fef7f1; color: #f49d64; font-size: 14px; }
 #confirm { margin-top: auto; }
