@@ -2,10 +2,9 @@
 const packages = [
   { id: 'trial', name: '全国准生产测试套餐', price: 0.01, original: 300, days: 30, voltage: '不限', capacity: '30Ah', refundable: true },
   { id: 'standard', name: '标准套餐', price: 299, days: 30, voltage: '60V', capacity: '30Ah' },
-  { id: 'installment', name: '标准套餐', price: 299, days: 30, voltage: '60V', capacity: '30Ah', periods: 2, feePerPeriod: 2 },
+  installmentPackage,
   { id: 'ten-day', name: '十天体验套餐', price: 99, days: 10, voltage: '48V', capacity: 'MAX', refundable: true, type: '次卡套餐' },
 ];
-const installmentPackage = packages.find(item => item.periods);
 
 function productMarkup(item) {
   return `<div class="product-main">
@@ -93,7 +92,7 @@ function initShop() {
 function initDetail() {
   const id = new URLSearchParams(location.search).get('package');
   const item = packages.find(entry => entry.id === id) || installmentPackage;
-  document.querySelector('.bar a').href = './cashier.html#' + item.id;
+  document.querySelector('.page-back').href = './cashier.html#' + item.id;
   document.querySelector('#product').innerHTML = productMarkup(item);
   document.querySelector('#total').textContent = '¥' + item.price.toFixed(2);
   const open = document.querySelector('#open-sheet');
@@ -103,23 +102,16 @@ function initDetail() {
     return;
   }
   const sheet = document.querySelector('#payment-sheet');
-  const serviceFee = item.feePerPeriod * item.periods;
-  const amount = item.price + serviceFee;
-  const rentPerPeriod = item.price / item.periods;
-  const installment = rentPerPeriod + item.feePerPeriod;
   document.querySelector('#sheet-amount').textContent = '¥' + item.price.toFixed(2);
+  const firstFee = Math.floor(Math.round(item.serviceFee * 100) / item.periods) / 100;
+  const firstRent = item.paymentPerPeriod - firstFee;
   document.querySelector('#plan').textContent =
-    `每期金额${installment.toFixed(2)}元（租金${rentPerPeriod.toFixed(2)}元×${item.periods}期，服务费${item.feePerPeriod}元/期）`;
+    `每期金额${item.paymentPerPeriod.toFixed(2)}元（租金${firstRent.toFixed(2)}元×${item.periods}期，服务费${firstFee.toFixed(2)}元/期）`;
   open.onclick = () => sheet.showModal();
   document.querySelector('#close-sheet').onclick = () => sheet.close();
   sheet.onclick = event => { if (event.target === sheet) sheet.close(); };
   document.querySelector('#confirm').onclick = () => {
-    saveOrder({
-      packageName: item.name, productAmount: item.price, serviceFee, amount,
-      installment: item.periods + '个月', firstPaymentAmount: installment,
-      bill: { amount: installment, periodNo: 2 },
-      orderNo: 'DEMO' + Date.now(),
-    });
+    saveOrderNumber('DEMO' + Date.now());
     sheet.close();
     go('./order-confirm.html');
   };

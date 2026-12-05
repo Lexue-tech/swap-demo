@@ -3,8 +3,6 @@
 body { background:#f5f7fa; }
 .mini-page { max-width:430px; min-height:100vh; min-height:100dvh; margin:auto; background:white; color:var(--mini-text); position:relative; font-size:0.875rem; }
 .mini-order { padding-bottom:calc(8.75rem + env(safe-area-inset-bottom, 0rem)); }
-.mini-topbar { height:44px; display:flex; align-items:center; justify-content:center; position:relative; background:white; font-size:16px; font-weight:600; }
-.mini-back { position:absolute; left:16px; top:0; height:44px; border:0; padding:0; background:transparent; font-size:32px; line-height:1; cursor:pointer; color:var(--mini-text); }
 .mini-amount { padding:1rem; background:var(--mini-primary); }
 .mini-amount-card { display:grid; gap:0.375rem; padding:1rem; text-align:center; background:white; border-radius:0.625rem; }
 .mini-amount-label { font-size:1rem; color:var(--mini-label); }

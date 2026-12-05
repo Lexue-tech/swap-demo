@@ -8,8 +8,6 @@
     * { box-sizing: border-box; }
     body { margin: 0; background: #fff; color: #111; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
     .page { width: 100%; max-width: 430px; min-height: 100vh; margin: auto; background: #fff; }
-    .topbar { position: relative; display: flex; align-items: center; justify-content: center; height: 44px; border-bottom: 1px solid #e4e4e4; color: #172333; font-size: 16px; font-weight: 600; }
-    .back { position: absolute; left: 17px; display: grid; place-items: center; width: 28px; height: 40px; padding: 0; border: 0; background: none; color: #777; font-size: 29px; font-weight: 300; cursor: pointer; }
     .hero { height: 165px; padding-top: 27px; text-align: center; }
     .hero h1 { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
     .amount { font-size: 48px; line-height: 1.1; font-weight: 700; letter-spacing: -1px; }
@@ -33,15 +31,15 @@
     .pay:disabled { background: #a8c9f5; cursor: not-allowed; }
     @media (max-width: 350px) { .detail { grid-template-columns: 90px minmax(0,1fr); font-size: 14px; } .content { padding: 0 15px; } }
   </style>
-</head>
+<link rel="stylesheet" href="../assets/css/page-nav.css"></head>
 <body>
   <main class="page">
-    <header class="topbar"><button class="back" type="button" aria-label="返回" onclick="history.back()">‹</button>开通免密支付</header>
+    <header class="page-nav"><button class="page-back" type="button" aria-label="返回" onclick="history.back()"></button><h1>开通免密支付</h1></header>
     <section class="hero"><h1>铁塔换电分期</h1><div class="amount"><span>¥</span><b data-payment>252.00</b></div></section>
     <div class="content">
       <div class="toggle-row"><span>开通换电分期自动续费</span><button class="switch" type="button" role="switch" aria-label="开通换电分期自动续费" aria-checked="true"></button></div>
       <section class="details" aria-label="服务详情">
-        <div class="detail"><span class="label">服务详情</span><span>商户将每隔30天，自动从你的支付宝账户扣款<span data-payment>252.00</span>元进行续费。</span></div>
+        <div class="detail"><span class="label">服务详情</span><span>商户将每隔30天，自动从你的支付宝账户扣款<span data-payment>252.00</span>元，本套餐共<span data-periods></span>期。</span></div>
         <div class="detail"><span class="label">下次扣款</span><span>30天后从支付宝扣 ¥ <span data-payment>252.00</span></span></div>
         <div class="detail"><span class="label">支付宝账号</span><span>zhi***@163.com</span></div>
         <div class="detail"><span class="label">商家端账号</span><span>中国铁塔</span></div>
@@ -53,9 +51,9 @@
   </main>
   <script src="../assets/js/app.js"></script>
   <script>
-    const order = readOrder();
-    const payment = order.firstPaymentAmount ?? (order.amount ?? 756) / (parseInt(order.installment, 10) || 3);
+    const payment = installmentPackage.paymentPerPeriod;
     document.querySelectorAll('[data-payment]').forEach(el => { el.textContent = toFixedAmount(payment); });
+    document.querySelector('[data-periods]').textContent = installmentPackage.periods;
     const toggle = document.querySelector('.switch');
     const pay = document.querySelector('.pay');
     toggle.addEventListener('click', () => {
