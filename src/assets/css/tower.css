@@ -26,11 +26,8 @@ a { color: inherit; text-decoration: none; }
   padding-bottom: 0;
   overflow: hidden;
 }
-.bar { height: 48px; display: grid; place-items: center; position: relative; background: white; }
-.bar a { position: absolute; left: 6px; padding: 0 10px; font-size: 32px; line-height: 42px; }
-.bar h1 { font-size: 18px; color: #263645; }
 .shop-header { background: linear-gradient(115deg, #dcf8f1, #e9fbf9 65%, #c9f1e9); }
-.shop-header .bar { background: transparent; }
+.shop-header .page-nav { background: transparent; }
 .shop-header p { padding: 12px 14px 19px; font-size: 13px; line-height: 1.7; }
 .shop-header p span, .accent, em { color: var(--mint); font-style: normal; }
 .filters { padding: 9px 12px 6px; background-color: white; border-radius: 12px 12px 0 0; transition: background-color 220ms ease-in-out; }

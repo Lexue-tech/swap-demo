@@ -1,28 +1,26 @@
 const ORDER_KEY = "battery_order_demo_v1";
 
-function saveOrder(order) {
-  localStorage.setItem(ORDER_KEY, JSON.stringify(order));
+// One 90-day package is used by both the guided flows and standalone previews.
+const installmentPackage = {
+  id: 'installment', name: '优享换电季卡', days: 90, voltage: '60V', capacity: '30Ah',
+  periods: 3, principal: 730, serviceFee: 26,
+  get price() { return this.principal + this.serviceFee; },
+  get paymentPerPeriod() { return this.price / this.periods; },
+};
+
+function saveOrderNumber(orderNo) {
+  localStorage.setItem(ORDER_KEY, JSON.stringify({ orderNo }));
 }
 
 function readOrder() {
-  const value = localStorage.getItem(ORDER_KEY);
-  if (!value) {
-    return {
-      packageName: "900元季卡",
-      amount: 756,
-      originalAmount: 900,
-      period: "90天",
-      city: "济南市",
-      orderNo: "2026178348451789",
-      installment: "3个月",
-      stageInfo: "每期252元"
-    };
-  }
+  // Use the shared plan for prices and periods, including for previously saved orders.
   try {
-    return JSON.parse(value);
-  } catch (error) {
-    return {};
+    const stored = JSON.parse(localStorage.getItem(ORDER_KEY));
+    return stored || {};
+  } catch {
+    // Standalone previews also work without a saved order.
   }
+  return {};
 }
 
 function updateAmountText(selector, value) {

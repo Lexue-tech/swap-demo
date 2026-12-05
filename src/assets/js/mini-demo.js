@@ -1,24 +1,19 @@
 (() => {
+  const { price: amount, periods: periodCount, principal, serviceFee: fee, paymentPerPeriod: first } = installmentPackage;
   const order = readOrder();
-  const amount = Number(order.amount ?? 756);
-  const fee = Number(order.serviceFee ?? 26);
-  const principal = Number(order.productAmount ?? amount - fee);
-  const periodCount = Number.parseInt(order.installment, 10) || 3;
-  const first = Number(order.firstPaymentAmount ?? amount / periodCount);
   const state = new URLSearchParams(location.search).get('state') || 'completed';
-  const bill = order.bill ?? {};
   const values = {
     orderNo: order.orderNo || '2026178348451789',
-    packageName: order.packageName || '900元季卡',
+    packageName: installmentPackage.name,
     total: toFixedAmount(amount),
     principal: `${toFixedAmount(principal)}元`,
     fee: `${toFixedAmount(fee)}元`,
     principalAmount: toFixedAmount(principal),
     feeAmount: toFixedAmount(fee),
     periodCount,
-    billAmount: toFixedAmount(bill.amount ?? 252),
-    billPeriod: `第${bill.periodNo ?? Math.min(2, periodCount)}/${periodCount}期`,
-    dueDate: bill.dueDate ?? '2026-12-15',
+    billAmount: toFixedAmount(first),
+    billPeriod: `第${periodCount}/${periodCount}期`,
+    dueDate: '2027-01-14',
     period: `${periodCount}期`,
     periodAmount: `每期应付${toFixedAmount(first)}元`,
     first: toFixedAmount(first),
@@ -63,11 +58,11 @@
   }
   const billButton = document.getElementById('bill-pay');
   if (billButton) {
-    if (state === 'unavailable' || bill.canPay === false) {
+    if (state === 'unavailable' || order.bill?.canPay === false) {
       billButton.disabled = true;
       billButton.textContent = '暂不可缴费';
       document.querySelector('.mini-bill-action p').textContent =
-        `当前账单暂不可缴费，缴费窗口开始时间为 ${bill.payableAt ?? '2026-12-01 00:00:00'}。`;
+        `当前账单暂不可缴费，缴费窗口开始时间为 2027-01-01 00:00:00。`;
     } else {
       billButton.addEventListener('click', () => {
         showSubmitting(billButton, '提交中', './bill-result.html?state=processing');
@@ -97,9 +92,9 @@
   }
   icon.classList.toggle('is-warning', !completed);
   title.textContent = isBill ? (completed ? '支付成功' : '账单已关闭') : (completed ? '办理成功' : '办理已取消');
-  description.textContent = isBill ? (completed ? '本期费用已缴清' : '账单已关闭，请返回铁塔 APP 查看') : (completed ? '首期费用已支付，换电服务已开通' : order.cancelReason || '未完成办理，请返回重新办理.');
+  description.textContent = isBill ? (completed ? '本期费用已缴清' : '账单已关闭，请返回铁塔 APP 查看') : (completed ? '首期费用已支付，换电服务已开通' : order.cancelReason || '未完成办理，请返回重新办理。');
   const rows = isBill
-    ? [['订单编号', values.orderNo], ['商品名称', values.packageName], ['账单金额', `${values.billAmount}元`], ['缴费期数', values.billPeriod], ...(completed ? [['支付时间', '2026-11-15 10:30:00']] : [])]
+    ? [['订单编号', values.orderNo], ['商品名称', values.packageName], ['账单金额', `${values.billAmount}元`], ['缴费期数', values.billPeriod], ...(completed ? [['支付时间', '2027-01-14 10:30:00']] : [])]
     : [['订单编号', values.orderNo], ['商品名称', values.packageName], ['合约总金额', `${values.total}元`], ['首期应付金额', `${values.first}元`], ['订单期数', values.period], ...(completed ? [['办理完成时间', '2026-11-15 10:30:00']] : [])];
   rows.forEach(([label, value]) => {
     const row = document.createElement('div'); row.className = 'mini-row';
