@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>订单确认</title>
+  <link rel="stylesheet" href="../../assets/css/niu.css">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../assets/css/mini-demo.css">
+  <link rel="stylesheet" href="../../assets/css/page-nav.css">
+  <script defer src="../../assets/js/niu.js"></script>
+</head>
+<body>
+  <main class="mini-page mini-order">
+    <header class="page-nav">
+      <a class="page-back" href="./checkout.html#installment" data-order-link aria-label="返回"></a>
+      <h1>订单确认</h1>
+    </header>
+    <section class="mini-amount">
+      <div class="mini-amount-card">
+        <div class="mini-amount-label">合约总金额</div>
+        <div class="mini-amount-value"><span>¥</span><strong data-field="contractAmount"></strong></div>
+      </div>
+    </section>
+    <section class="mini-details">
+      <div class="mini-row"><span>订单编号</span><strong data-field="number"></strong></div>
+      <div class="mini-row"><span>商品名称</span><strong data-field="name"></strong></div>
+      <div class="mini-row"><span>商品金额</span><strong data-field="principal"></strong></div>
+      <div class="mini-row"><span>服务费</span><strong data-field="fee"></strong></div>
+      <div class="mini-row"><span>订单期数</span><strong data-field="terms"></strong></div>
+      <div class="mini-row">
+        <span><button type="button" class="open-plan" data-dialog="plan" aria-label="每期金额，查看分期计划">每期金额</button></span>
+        <strong data-field="periodAmount"></strong>
+      </div>
+    </section>
+    <section class="mini-notes">
+      <strong>办理说明</strong>
+      <ol>
+        <li>请确认商品及费用信息，阅读服务协议后办理。</li>
+        <li>本次需支付首期费用 <span data-field="amount"></span>元。</li>
+        <li>后续各期费用请按账单约定及时缴纳。</li>
+      </ol>
+    </section>
+    <footer class="mini-footer">
+      <div class="mini-check">
+        <label><input id="agree" type="checkbox" aria-describedby="agreement">我已阅读并同意</label>
+        <button class="mini-link" id="agreement" data-dialog="agreement">《<span data-field="agreement"></span>》</button>
+        <label for="agree" aria-hidden="true"></label>
+      </div>
+      <button type="button" class="mini-button" data-submit="./sign.html" disabled>我已知晓业务，去办理</button>
+    </footer>
+  </main>
+</body>
+</html>

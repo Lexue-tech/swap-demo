@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>订单结果</title>
+  <link rel="stylesheet" href="../../assets/css/niu.css">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../assets/css/mini-demo.css">
+  <link rel="stylesheet" href="../../assets/css/page-nav.css">
+  <script defer src="../../assets/js/niu.js"></script>
+</head>
+<body>
+  <main class="mini-page">
+    <header class="page-nav">
+      <a class="page-back" href="./store.html" aria-label="返回高德"></a>
+      <h1>订单结果</h1>
+    </header>
+    <section class="mini-result-heading">
+      <div class="mini-status-icon" aria-hidden="true"></div>
+      <h1>办理成功</h1>
+      <p>首期费用已支付，分期服务已开通</p>
+    </section>
+    <section class="mini-result-details">
+      <a class="mini-row" href="./orders.html" data-order-link title="查看我的订单">
+        <span>订单编号</span><strong data-field="number"></strong>
+      </a>
+      <div class="mini-row"><span>商品名称</span><strong data-field="name"></strong></div>
+      <div class="mini-row"><span>合约总金额</span><strong><span data-field="contractAmount"></span>元</strong></div>
+      <div class="mini-row"><span>首期应付金额</span><strong data-field="periodYuan"></strong></div>
+      <div class="mini-row"><span>订单期数</span><strong data-field="terms"></strong></div>
+      <div class="mini-row"><span>办理完成时间</span><strong><span data-field="start"></span> 10:30:00</strong></div>
+    </section>
+    <div class="mini-result-action">
+      <a class="mini-button" href="../../index.html">返回</a>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,77 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #111; font: 16px/normal -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+.page { width: 100%; max-width: 430px; min-height: 100vh; margin: auto; background: #fff; }
+/* 铁塔和小牛共用支付宝首期缴费布局。 */
+.renewal {
+  --gutter: min(6vw, 26px);
+  --blue: #1677ff;
+  color: #333;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+}
+.renewal .page-back { color: #555; }
+.hero { padding: 22px 0 24px; text-align: center; }
+.hero h1 { margin: 0 0 18px; font-size: 16px; line-height: 23px; font-weight: 500; }
+.amount { font: 500 41px/50px "Helvetica Neue", Arial, sans-serif; }
+.amount strong { font-weight: inherit; }
+.amount span { font-size: 29px; line-height: 1; margin-right: 2px; color: #111; }
+.content { padding: 0 var(--gutter); }
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  border-top: 1px solid #f3f3f3;
+  font-size: 14.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.switch {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 62px;
+  height: 28px;
+  margin: 0 calc(8px - var(--gutter)) 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: #ccc;
+  cursor: pointer;
+}
+.switch::after { content: ""; position: absolute; inset: 2px auto 2px 2px; width: 36px; border-radius: 20px; background: #fff; box-shadow: 0 1px 2px #0003; }
+.switch:checked { background: var(--blue); }
+.switch:checked::after { left: auto; right: 2px; }
+.service-info {
+  display: grid;
+  grid-template-columns: 6em minmax(0, 1fr);
+  row-gap: 11.5px;
+  margin: 17px 0 0;
+  font-size: 14.5px;
+  line-height: 17.5px;
+}
+.service-info dt { color: #aaa; }
+.service-info dd { margin: 0; }
+.service-info [data-field="debitSummary"] { text-wrap: balance; }
+.consent { margin: 37px 0 12px; color: #aaa; font-size: 12px; line-height: 18px; }
+.consent button { padding: 0; border: 0; font: inherit; color: #58759b; background: transparent; cursor: pointer; }
+.pay {
+  display: block;
+  width: 100%;
+  height: 47px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 400;
+  cursor: pointer;
+}
+.pay:disabled { background: #a8c9f5; cursor: not-allowed; }
+.renewal dialog { width: min(85%, 320px); border: 0; border-radius: 16px; padding: 22px 20px 0; color: #333; }
+.renewal dialog::backdrop { background: #0006; }
+.renewal dialog h2 { margin: 0; font-size: 17px; text-align: center; }
+.renewal dialog p { font-size: 14px; line-height: 1.55; }
+.renewal dialog button { width: 100%; border: 0; border-top: 1px solid #eee; background: none; color: var(--blue); font-size: 16px; height: 48px; cursor: pointer; }
+@media (max-width: 360px) {
+  .service-info { font-size: 14px; grid-template-columns: 5.5em minmax(0, 1fr); }
+}

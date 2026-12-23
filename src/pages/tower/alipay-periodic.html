@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>首期缴费 · 支付宝签约</title>
+  <link rel="stylesheet" href="../../assets/css/alipay-periodic.css">
+  <link rel="stylesheet" href="../../assets/css/page-nav.css">
+</head>
+<body>
+  <main class="page renewal">
+    <header class="page-nav">
+      <button class="page-back" type="button" aria-label="返回" onclick="history.back()"></button>
+    </header>
+    <section class="hero">
+      <h1>首期缴费</h1>
+      <div class="amount"><span>¥</span><strong data-payment></strong></div>
+    </section>
+    <div class="content">
+      <label class="toggle-row">
+        <span>开通骑乐行自动续费</span>
+        <input class="switch" type="checkbox" role="switch" checked>
+      </label>
+      <dl class="service-info">
+        <dt>服务商户</dt>
+        <dd>骑乐行</dd>
+        <dt>服务名称</dt>
+        <dd>骑乐行自动续费</dd>
+        <dt>服务内容</dt>
+        <dd>商户将每隔<span data-interval></span>天，自动从你的支付宝账户扣款<span data-payment></span>元进行续费</dd>
+        <dt>支付宝账号</dt>
+        <dd>975***@qq.com</dd>
+        <dt>扣款方式</dt>
+        <dd>按设置的扣款顺序支付</dd>
+      </dl>
+      <p class="consent">我已阅读并同意<button type="button" aria-controls="authorization" aria-haspopup="dialog">《付款授权服务协议》</button></p>
+      <button class="pay" type="button">付款并开通</button>
+    </div>
+    <dialog id="authorization" aria-labelledby="authorization-title">
+      <h2 id="authorization-title">付款授权服务协议</h2>
+      <p>首期缴费 <span data-payment></span> 元。开通后，骑乐行将每隔 <span data-interval></span> 天按设置的扣款顺序收取后续费用，每期 <span data-payment></span> 元。</p>
+      <p>本页仅供演示，不会实际签约或扣款。</p>
+      <form method="dialog"><button>关闭</button></form>
+    </dialog>
+  </main>
+  <script src="../../assets/js/app.js"></script>
+  <script>
+    const { paymentPerPeriod, days, periods } = installmentPackage;
+    document.querySelectorAll('[data-payment]').forEach(el => { el.textContent = toFixedAmount(paymentPerPeriod); });
+    document.querySelectorAll('[data-interval]').forEach(el => { el.textContent = days / periods; });
+    document.querySelector('[aria-controls="authorization"]').addEventListener('click', () => {
+      document.getElementById('authorization').showModal();
+    });
+    const toggle = document.querySelector('.switch');
+    const pay = document.querySelector('.pay');
+    toggle.addEventListener('change', () => { pay.disabled = !toggle.checked; });
+    pay.addEventListener('click', () => { location.href = './order-result.html?state=processing'; });
+  </script>
+</body>
+</html>

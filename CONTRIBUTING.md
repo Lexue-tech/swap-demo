@@ -1,19 +1,29 @@
-# Contributing
+# 贡献指南
 
-Write pull request titles and descriptions in English.
+请使用英文撰写 Pull Request（PR）的标题和描述。
 
-Use the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) format for pull request titles: `type: description` or `type(scope): description`. Choose a type that describes the change, such as `feat`, `fix`, `docs`, `refactor`, `test`, `ci`, or `chore`. Start the description with an imperative verb.
+## PR 标题
+
+标题遵循 [约定式提交（Conventional Commits）](https://www.conventionalcommits.org/zh-hans/v1.0.0/) 规范，格式为 `type: description` 或 `type(scope): description`。
+
+- `type` 表示变更类型，常用值有 `feat`、`fix`、`docs`、`refactor`、`test`、`ci` 和 `chore`。
+- `scope` 表示变更涉及的模块，可省略。
+- `description` 用简短的祈使句概括变更，以动词原形开头。
+
+### 标题示例
 
 - `ci: validate development and production builds`
 - `fix(payment): handle already-paid results`
 - `docs: clarify pull request title conventions`
 
-Include both sections below in every pull request description.
+## PR 描述
 
-## Summary
+每个 PR 的描述都应包含以下两个部分，保留英文小标题。
 
-Explain why the change is needed and what it changes. Link to a related issue when relevant.
+### 变更概述（`Summary`）
 
-## How did you test this change?
+说明为什么需要这次变更，以及具体改了什么。如有相关 Issue，请附上链接。
 
-Describe the checks you ran and what you observed. For UI changes, include a screenshot or recording when it helps reviewers see the result. If you did not test the change, explain why.
+### 测试说明（`How did you test this change?`）
+
+说明做了哪些检查以及实际结果。涉及界面调整时，可附上截图或录屏，方便评审者查看效果。如果未测试，请说明原因。
