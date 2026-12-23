@@ -1,5 +1,15 @@
 const ORDER_KEY = "battery_order_demo_v1";
 
+// The package page sets its own back link during initialization.
+if (location.hash === '#preview') {
+  document.addEventListener('DOMContentLoaded', () => {
+    const back = document.querySelector('.page-back');
+    back.setAttribute('aria-label', '返回单页预览');
+    if (back instanceof HTMLAnchorElement) back.href = './preview.html';
+    else back.onclick = () => location.replace('./preview.html');
+  });
+}
+
 // One 90-day package is used by both the guided flows and standalone previews.
 const installmentPackage = {
   id: 'installment', name: '优享换电季卡', days: 90, voltage: '60V', capacity: '30Ah',

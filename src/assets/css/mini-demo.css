@@ -1,27 +1,32 @@
 /* Match the mini program’s rpx spacing within the 430px preview. */
 :root { font-size:calc(min(100vw, 430px) * 16 / 375); --mini-primary:#1677ff; --mini-text:#182333; --mini-muted:#6b7583; --mini-label:#66717f; }
-body { background:#f5f7fa; }
-.mini-page { max-width:430px; min-height:100vh; min-height:100dvh; margin:auto; background:white; color:var(--mini-text); position:relative; font-size:0.875rem; }
+body { background:#f5f7fa; font-family:-apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+.mini-page { max-width:430px; min-height:100vh; min-height:100dvh; margin:auto; background:white; color:var(--mini-text); position:relative; font-size:0.875rem; line-height:1.2; }
 .mini-order { padding-bottom:calc(8.75rem + env(safe-area-inset-bottom, 0rem)); }
 .mini-amount { padding:1rem; background:var(--mini-primary); }
 .mini-amount-card { display:grid; gap:0.375rem; padding:1rem; text-align:center; background:white; border-radius:0.625rem; }
 .mini-amount-label { font-size:1rem; color:var(--mini-label); }
 .mini-amount-value { display:flex; align-items:baseline; justify-content:center; gap:0.375rem; font-size:1.125rem; font-weight:700; }
-.mini-amount-value strong { font-size:2rem; overflow-wrap:anywhere; }
+.mini-amount-value strong { font-size:2rem; font-weight:inherit; overflow-wrap:anywhere; }
 .mini-details, .mini-notes, .mini-bill-action { padding:1rem; }
 .mini-row { display:flex; justify-content:space-between; align-items:flex-start; gap:0.375rem; padding:0.5rem 0; font-size:0.875rem; }
 .mini-row span { flex-shrink:0; color:var(--mini-label); }
 .mini-row strong { min-width:0; flex:1; text-align:right; overflow-wrap:anywhere; font-weight:600; }
 .mini-notes { display:grid; gap:0.75rem; }
 .mini-notes strong { font-weight:500; }
-.mini-notes ol { margin:0; padding-left:1.25rem; color:var(--mini-muted); display:grid; gap:0.75rem; }
-.mini-footer { position:fixed; z-index:5; bottom:0; left:50%; transform:translateX(-50%); width:min(100%,430px); display:grid; gap:0.75rem; padding:0.75rem 1rem calc(0.5rem + env(safe-area-inset-bottom, 0rem)); border-top:1px solid #edf0f4; box-shadow:0 -4px 0.375rem -1px rgba(0,0,0,.1); background:white; }
-.mini-check { display:flex; align-items:center; gap:0.375rem; color:var(--mini-muted); font-size:0.75rem; cursor:pointer; }
-.mini-check input { width:1rem; height:1rem; margin:0; accent-color:var(--mini-primary); flex:none; }
-.mini-link { border:0; padding:0; background:transparent; color:var(--mini-primary); font:inherit; cursor:pointer; }
-.mini-button { display:block; width:100%; min-height:2.875rem; padding:0.625rem 1rem; border:0; border-radius:0.375rem; background:var(--mini-primary); color:#fff; font:inherit; font-size:1rem; cursor:pointer; }
-.mini-button:disabled { background:#9ac6ff; cursor:not-allowed; }
-.mini-bill-action p { margin:1.5rem 0 0; text-align:center; color:var(--mini-muted); font-size:0.75rem; }
+.mini-notes ol { margin:0; padding-left:1rem; color:var(--mini-muted); display:grid; gap:0.75rem; }
+.mini-footer { position:fixed; z-index:5; bottom:0; left:50%; transform:translateX(-50%); width:min(100%,430px); padding:0 1rem calc(0.5rem + var(--safe-bottom)); border-top:1px solid #edf0f4; background:white; }
+.mini-check { display:flex; min-height:44px; margin:0 -1rem; color:var(--mini-muted); font-size:0.75rem; }
+.mini-check label { display:flex; align-items:center; gap:0.5rem; padding-left:1rem; flex:none; cursor:pointer; }
+.mini-check label[for] { flex:1; padding:0; }
+.mini-check input { appearance:none; width:21px; height:21px; margin:0; border:1px solid #c8c9cc; border-radius:2px; cursor:pointer; }
+.mini-check input:checked { background:var(--mini-primary); border-color:var(--mini-primary); }
+.mini-check input:checked::before { content:""; display:block; width:5px; height:11px; margin:1px 0 0 6px; border:solid white; border-width:0 2px 2px 0; transform:rotate(45deg); }
+.mini-link { min-width:0; border:0; padding:0; background:transparent; color:var(--mini-primary); font:inherit; cursor:pointer; }
+.mini-button { display:block; width:100%; min-height:45px; padding:0.625rem 1rem; border:0; border-radius:0.375rem; background:var(--mini-primary); color:#fff; font:inherit; font-size:1rem; cursor:pointer; }
+.mini-button:disabled { background:#a4d3f9; color:#d5ebff; cursor:not-allowed; }
+.mini-bill-action { padding-bottom:calc(1rem + var(--safe-bottom)); }
+.mini-bill-action p { margin:1.5rem 0 0; text-align:center; white-space:pre-line; color:var(--mini-muted); font-size:0.75rem; line-height:1.5; }
 .mini-overlay[hidden] { display:none; }
 .mini-overlay { position:fixed; z-index:10; inset:0; display:flex; justify-content:center; align-items:flex-end; background:rgba(0,0,0,.5); }
 .mini-sheet { display:flex; flex-direction:column; width:min(100%,430px); height:90vh; padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom,0rem)); border-radius:0.75rem 0.75rem 0 0; background:white; }

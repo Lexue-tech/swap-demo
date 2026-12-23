@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>确认缴费</title>
+  <link rel="stylesheet" href="../../assets/css/niu.css">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../assets/css/mini-demo.css">
+  <link rel="stylesheet" href="../../assets/css/page-nav.css">
+  <script defer src="../../assets/js/niu.js"></script>
+</head>
+<body>
+  <main class="mini-page">
+    <header class="page-nav">
+      <a class="page-back" href="./orders.html" data-order-link aria-label="返回"></a>
+      <h1>确认缴费</h1>
+    </header>
+    <section class="mini-amount">
+      <div class="mini-amount-card">
+        <div class="mini-amount-label">本期应付</div>
+        <div class="mini-amount-value"><span>¥</span><strong data-field="amount"></strong></div>
+      </div>
+    </section>
+    <section class="mini-details">
+      <div class="mini-row"><span>订单编号</span><strong data-field="number"></strong></div>
+      <div class="mini-row"><span>商品名称</span><strong data-field="name"></strong></div>
+      <div class="mini-row"><span>本期到期日</span><strong data-field="secondDue"></strong></div>
+      <div class="mini-row"><span>缴费期数</span><strong data-field="billPeriod"></strong></div>
+    </section>
+    <section class="mini-bill-action">
+      <button type="button" class="mini-button" data-submit="./bill-result.html" data-pending="提交中">立即支付</button>
+      <p>支付成功后，本期账单将结清，系统不会重复扣款。</p>
+    </section>
+  </main>
+</body>
+</html>

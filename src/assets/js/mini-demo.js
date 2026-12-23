@@ -41,8 +41,7 @@
   const dialog = document.getElementById('agreement-dialog');
   if (checkbox && orderButton && dialog) {
     checkbox.addEventListener('change', () => { orderButton.disabled = !checkbox.checked; });
-    document.getElementById('open-agreement').addEventListener('click', (event) => {
-      event.preventDefault();
+    document.getElementById('open-agreement').addEventListener('click', () => {
       dialog.hidden = false;
       document.body.classList.add('mini-dialog-open');
       document.getElementById('close-agreement').focus();
@@ -62,7 +61,7 @@
       billButton.disabled = true;
       billButton.textContent = '暂不可缴费';
       document.querySelector('.mini-bill-action p').textContent =
-        `当前账单暂不可缴费，缴费窗口开始时间为 2027-01-01 00:00:00。`;
+        '当前账单暂不可缴费，缴费窗口开始时间为\n2027-01-01 00:00:00。';
     } else {
       billButton.addEventListener('click', () => {
         showSubmitting(billButton, '提交中', './bill-result.html?state=processing');
@@ -102,5 +101,5 @@
     const content = document.createElement('strong'); content.textContent = value;
     row.append(name, content); details.append(row);
   });
-  back.addEventListener('click', () => go('../index.html'));
+  back.addEventListener('click', () => go('../../index.html'));
 })();

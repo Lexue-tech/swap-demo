@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>首期缴费 · 支付宝签约</title>
+  <link rel="stylesheet" href="../../assets/css/niu.css">
+  <link rel="stylesheet" href="../../assets/css/alipay-periodic.css">
+  <link rel="stylesheet" href="../../assets/css/page-nav.css">
+  <script defer src="../../assets/js/niu.js"></script>
+</head>
+<body>
+  <main class="page renewal">
+    <header class="page-nav">
+      <a class="page-back" href="./order-confirm.html" data-order-link aria-label="返回"></a>
+    </header>
+    <section class="hero">
+      <h1>首期缴费</h1>
+      <div class="amount"><span>¥</span><strong data-field="amount"></strong></div>
+    </section>
+    <div class="content">
+      <label class="toggle-row">
+        <span>开通优享分期自动扣款</span>
+        <input class="switch" type="checkbox" checked role="switch" id="authorize">
+      </label>
+      <dl class="service-info">
+        <dt>服务商户</dt>
+        <dd>乐学数科</dd>
+        <dt>服务名称</dt>
+        <dd>优享分期自动扣款</dd>
+        <dt>服务内容</dt>
+        <dd data-field="debitSummary"></dd>
+        <dt>支付宝账号</dt>
+        <dd>138****6628</dd>
+        <dt id="method-label">扣款方式</dt>
+        <dd>
+          <button type="button" id="method" aria-labelledby="method-label method" data-dialog="method" aria-haspopup="dialog">按设置的扣款顺序支付</button>
+        </dd>
+      </dl>
+      <p class="consent">我已阅读并同意<button type="button" data-dialog="authorization" aria-haspopup="dialog">《付款授权服务协议》</button></p>
+      <button class="pay" type="button" data-submit="./order-result.html">付款并开通</button>
+    </div>
+  </main>
+</body>
+</html>

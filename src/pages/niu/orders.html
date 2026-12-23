@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>我的订单 · 骑乐行</title>
+  <link rel="stylesheet" href="../../assets/css/niu.css">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../assets/css/mini-demo.css">
+  <link rel="stylesheet" href="../../assets/css/page-nav.css">
+  <link rel="stylesheet" href="../../assets/css/mini-home.css">
+  <script defer src="../../assets/js/mini-faq.js"></script>
+  <script defer src="../../assets/js/niu.js"></script>
+</head>
+<body>
+  <main class="mini-page mini-home orders">
+    <header class="page-nav">
+      <a class="page-back" href="../../index.html" aria-label="返回演示首页"></a>
+      <h1>骑乐行</h1>
+    </header>
+    <section class="orders-hero">
+      <img src="../../assets/images/home/phone.png" alt="">
+      <h2>我的订单</h2>
+      <p>查看当前账号的订单和账单</p>
+    </section>
+    <div class="home-panels">
+      <section class="order-panel" aria-label="订单列表">
+        <article aria-labelledby="current-order">
+          <header>
+            <h3 id="current-order" data-field="name"></h3>
+            <span class="status unpaid" id="status">待缴费</span>
+          </header>
+          <dl>
+            <dt>订单编号</dt><dd data-field="number"></dd>
+            <dt>缴费期数</dt><dd id="period" data-field="billPeriod"></dd>
+            <dt id="bill-label">本期应付</dt><dd><strong data-field="payment"></strong></dd>
+            <dt id="due-label">本期到期日</dt><dd id="due" data-field="secondDue"></dd>
+          </dl>
+          <div class="bill-actions" id="pay-bill">
+            <button type="button" data-dialog="records" aria-haspopup="dialog">缴费记录</button>
+            <a class="mini-button" href="./bill-detail.html" data-order-link>去缴费</a>
+          </div>
+        </article>
+        <article aria-labelledby="settled-order">
+          <header>
+            <h3 id="settled-order" data-field="settledName"></h3>
+            <span class="status">已结清</span>
+          </header>
+          <dl>
+            <dt>订单编号</dt><dd data-field="settledNumber"></dd>
+            <dt>缴费期数</dt><dd data-field="settledTerms"></dd>
+          </dl>
+          <div class="bill-actions">
+            <button type="button" data-dialog="settledRecords" aria-haspopup="dialog">缴费记录</button>
+          </div>
+        </article>
+      </section>
+      <section class="faq">
+        <h2>常见问题</h2>
+        <div>
+          <button aria-expanded="false" aria-controls="missing-order">为什么查不到我的订单？</button>
+          <div id="missing-order" aria-hidden="true">
+            <p>这里只显示与当前支付宝账号关联的分期订单。如果刚刚下单，请稍后再查看。</p>
+          </div>
+        </div>
+        <div>
+          <button aria-expanded="false" aria-controls="order-number">在哪里查看订单编号？</button>
+          <div id="order-number" aria-hidden="true">
+            <p>在订单列表中找到对应的商品，商品名称下方会显示订单编号。</p>
+          </div>
+        </div>
+        <div>
+          <button aria-expanded="false" aria-controls="order-status">订单状态没有更新怎么办？</button>
+          <div id="order-status" aria-hidden="true">
+            <p>如果刚办理分期或完成缴费，请稍后重新进入「我的订单」查看最新状态。</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
