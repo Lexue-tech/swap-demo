@@ -83,15 +83,6 @@ a.mini-row:is(:hover, :focus-visible) strong { text-decoration: underline; }
   transform: rotate(45deg);
 }
 
-/* 整车订单的两行确认项共用协议样式。 */
-.mini-footer:has(.overdue-check) { padding-top: .375rem; }
-.mini-footer:has(.overdue-check) .mini-check { min-height: 32px; }
-.mini-footer:has(.overdue-check) .mini-button { margin-top: .375rem; }
-@media (max-height: 700px) {
-  .mini-order:has(.overdue-check) .mini-notes { padding-top: 0; }
-  .mini-order:has(.overdue-check) .mini-notes ol { gap: .5rem; }
-}
-
 /* 订单信息只读，操作集中在每笔订单下方。 */
 .status.unpaid { color: #c7520a; background: #fff1e6; }
 .orders .order-panel dl { grid-template-columns: 5em minmax(0, 1fr); align-items: baseline; }
@@ -125,34 +116,42 @@ a.mini-row:is(:hover, :focus-visible) strong { text-decoration: underline; }
 .mini-page ~ dialog h2 { font-size: 1rem; }
 .mini-page ~ dialog p { color: var(--mini-muted); }
 
-/* 服务协议沿用换电的长文阅读布局，关闭按钮固定在正文上方。 */
-#agreement-dialog { max-height: none; padding: 0; overflow: hidden; }
-#agreement-dialog .mini-sheet { height: 90dvh; }
-#agreement-dialog .mini-sheet-head button { font-family: Arial, sans-serif; line-height: 1; }
-#agreement-dialog .mini-agreement { overscroll-behavior: contain; }
-#agreement-dialog h1 { margin-bottom: 20px; text-align: center; font-size: 18px; }
-#agreement-dialog h2 { margin: 24px 0 12px; font-size: 16px; }
-#agreement-dialog p { line-height: inherit; color: inherit; }
-#agreement-dialog strong[data-field] { white-space: nowrap; }
-#agreement-dialog table { margin-bottom: 12px; }
-
-/* 弹层与协议共用同一份逾期处理条款。 */
+/* 订单确认后进入独立的统一协议阅读页。 */
+.mini-order { padding-bottom: calc(4.5rem + var(--safe-bottom)); }
+.mini-order .mini-footer { padding-top: .75rem; border-top: 0; }
 .overdue-rules strong { display: block; color: var(--mini-text); }
-.mini-page ~ dialog > .overdue-rules p { margin-bottom: 1rem; line-height: 1.6; color: inherit; }
-dialog > .overdue-rules strong { margin-bottom: .25rem; }
-
-/* 半屏弹窗只滚动正文，标题和关闭按钮始终可见。 */
-dialog[open]:has(> .overdue-rules) {
+.mini-rules {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  height: 50vh;
-  height: 50dvh;
-  padding-bottom: var(--safe-bottom);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
 }
-dialog > .overdue-rules {
+.rules-content {
   overflow-y: auto;
   overscroll-behavior: contain;
+  padding: .75rem 1rem 0;
+  font-size: .875rem;
+  line-height: 1.8;
+  color: var(--mini-text);
+}
+.rules-content h2 { margin: 24px 0 12px; font-size: 16px; }
+.rules-content h2.agreement-title { margin: 0 0 20px; text-align: center; font-size: 18px; }
+.rules-content p { margin-bottom: 12px; }
+.rules-content strong[data-field] { white-space: nowrap; }
+.rules-content table { margin-bottom: 12px; }
+.rules-content .overdue-rules p { margin: 0 0 1rem; line-height: 1.6; color: inherit; }
+.rules-content .overdue-rules strong { margin-bottom: .25rem; }
+.mini-rules .rules-footer {
+  position: static;
+  transform: none;
+  width: 100%;
+  padding-top: .75rem;
+  border-top: 0;
+}
+.mini-rules .rules-footer .mini-button:disabled {
+  background: #e5e7eb;
+  color: #606875;
 }
 
 /* 扣款计划与缴费记录共用时间线，滚动时保留标题和汇总。 */

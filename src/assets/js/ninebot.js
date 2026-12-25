@@ -140,6 +140,53 @@ const ninebotCatalog = [
     else node.remove();
   });
   fillFields(fields);
+  if (document.querySelector('[data-agreement-reading]')) {
+    const button = document.querySelector('#confirm-agreement');
+    const requiredMs = 10000;
+    let elapsed = 0;
+    let visibleSince = null;
+    let timer;
+    const readMs = () => elapsed + (visibleSince === null ? 0 : performance.now() - visibleSince);
+    function update() {
+      const remaining = Math.max(0, Math.ceil((requiredMs - readMs()) / 1000));
+      button.disabled = remaining > 0;
+      button.textContent = remaining
+        ? `请阅读协议（${remaining}秒）`
+        : '我已阅读并同意，继续办理';
+    }
+    function pause() {
+      if (visibleSince !== null) {
+        elapsed += performance.now() - visibleSince;
+        visibleSince = null;
+      }
+    }
+    function resume() {
+      if (visibleSince === null && document.visibilityState === 'visible') visibleSince = performance.now();
+    }
+    function start() {
+      clearInterval(timer);
+      elapsed = 0;
+      visibleSince = null;
+      resume();
+      update();
+      timer = setInterval(update, 100);
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') pause();
+      else resume();
+      update();
+    });
+    window.addEventListener('pagehide', () => { pause(); clearInterval(timer); });
+    window.addEventListener('pageshow', event => { if (event.persisted) start(); });
+    button.addEventListener('click', () => {
+      if (readMs() < requiredMs || button.disabled) return;
+      button.disabled = true;
+      clearInterval(timer);
+      location.assign(orderUrl('./sign.html'));
+    });
+    start();
+    return;
+  }
   document.querySelectorAll('[data-product-image]').forEach(image => {
     image.src = order.image;
   });
@@ -287,7 +334,6 @@ const ninebotCatalog = [
   function openSheet(key, index) {
     const sheets = {
       records: () => installmentRecords(orders[index]),
-      overdue: () => ['逾期锁车及车辆归还规则', document.querySelector('#agreement-dialog .overdue-rules').outerHTML],
       deductions: deductionPlan,
       exit: () => ['提前退出说明', `
         <p>在支付宝进入「芝麻信用」中的「芝麻GO」，找到「${order.name} 优享分期」，查看退出方式。</p>
@@ -318,23 +364,10 @@ const ninebotCatalog = [
     if (button) openSheet(button.dataset.dialog, button.dataset.index);
   });
 
-  const agreementDialog = document.querySelector('#agreement-dialog');
-  if (agreementDialog) {
-    document.querySelector('#agreement').onclick = () => {
-      agreementDialog.showModal();
-      agreementDialog.querySelector('.mini-agreement').scrollTop = 0;
-    };
-    agreementDialog.onclick = event => {
-      if (event.target === agreementDialog || event.target.closest('.mini-sheet-head button')) {
-        agreementDialog.close();
-      }
-    };
-  }
-
   const submit = document.querySelector('[data-submit]');
   if (submit) {
     const consents = [...document.querySelectorAll('.mini-check input')];
-    const confirming = !!document.querySelector('#agree');
+    const confirming = !!submit.closest('.mini-order');
     const syncControls = () => { submit.disabled = consents.some(input => !input.checked); };
     consents.forEach(input => { input.onchange = syncControls; });
     syncControls();
