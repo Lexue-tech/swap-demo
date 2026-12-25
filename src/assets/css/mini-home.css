@@ -2,7 +2,7 @@
 .mini-home { background: #f5f7fa; color: #17283b; }
 .mini-home [hidden] { display: none; }
 .mini-home :is(h2, h3, p, dl, dd) { margin: 0; }
-.mini-home :is(.expand-orders, .faq button) {
+.mini-home :is(.expand-orders, .faq button):not([hidden]) {
   display: flex;
   align-items: center;
   width: 100%;

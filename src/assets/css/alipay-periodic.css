@@ -1,7 +1,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: #fff; color: #111; font: 16px/normal -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
 .page { width: 100%; max-width: 430px; min-height: 100vh; margin: auto; background: #fff; }
-/* 铁塔和小牛共用支付宝首期缴费布局。 */
+/* 铁塔换电的支付宝首期缴费页。 */
 .renewal {
   --gutter: min(6vw, 26px);
   --blue: #1677ff;
@@ -51,7 +51,6 @@ body { margin: 0; background: #fff; color: #111; font: 16px/normal -apple-system
 }
 .service-info dt { color: #aaa; }
 .service-info dd { margin: 0; }
-.service-info [data-field="debitSummary"] { text-wrap: balance; }
 .consent { margin: 37px 0 12px; color: #aaa; font-size: 12px; line-height: 18px; }
 .consent button { padding: 0; border: 0; font: inherit; color: #58759b; background: transparent; cursor: pointer; }
 .pay {

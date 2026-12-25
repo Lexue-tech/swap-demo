@@ -33,7 +33,7 @@ main.wrap { padding: 35px 0 52px; }
 h2 { font-size: 22px; line-height: 1.45; }
 .businesses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .tower, .tower-app { --accent: #027962; --tint: #def6ed; }
-.niu { --accent: #d6422b; --tint: #ffebe5; }
+.ninebot { --accent: #d6422b; --tint: #ffebe5; }
 article {
   --inset: 6%;
   display: grid;
@@ -56,6 +56,7 @@ article h2 { font-size: 30px; letter-spacing: .02em; }
 article p { gap: 5px; margin-top: 6px; color: #48596b; font-size: 15px; }
 article p img { width: 15px; opacity: .55; }
 .product { position: absolute; right: 4%; top: 6%; width: 34%; height: 88%; object-fit: contain; }
+.ninebot .product { transform: translateY(-6%) scale(1.4); }
 article nav { display: grid; padding: 4px var(--inset); }
 article nav a {
   gap: 14px;
@@ -66,7 +67,7 @@ article nav a {
 article nav a + a { border-top: 1px solid #edf0f4; }
 article nav a img { width: 22px; }
 .tower nav a img { filter: invert(34%) sepia(29%) saturate(1978%) hue-rotate(121deg) brightness(90%); }
-.niu nav a img { filter: invert(37%) sepia(72%) saturate(2735%) hue-rotate(339deg) brightness(94%); }
+.ninebot nav a img { filter: invert(37%) sepia(72%) saturate(2735%) hue-rotate(339deg) brightness(94%); }
 article nav a::after {
   content: "";
   width: 18px;

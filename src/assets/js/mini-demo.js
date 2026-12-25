@@ -2,21 +2,24 @@
   const { price: amount, periods: periodCount, principal, serviceFee: fee, paymentPerPeriod: first } = installmentPackage;
   const order = readOrder();
   const state = new URLSearchParams(location.search).get('state') || 'completed';
+  const principalAmount = toFixedAmount(principal);
+  const feeAmount = toFixedAmount(fee);
+  const billAmount = toFixedAmount(first);
   const values = {
     orderNo: order.orderNo || '2026178348451789',
     packageName: installmentPackage.name,
     total: toFixedAmount(amount),
-    principal: `${toFixedAmount(principal)}元`,
-    fee: `${toFixedAmount(fee)}元`,
-    principalAmount: toFixedAmount(principal),
-    feeAmount: toFixedAmount(fee),
+    principal: `${principalAmount}元`,
+    fee: `${feeAmount}元`,
+    principalAmount,
+    feeAmount,
     periodCount,
-    billAmount: toFixedAmount(first),
+    billAmount,
     billPeriod: `第${periodCount}/${periodCount}期`,
     dueDate: '2027-01-14',
     period: `${periodCount}期`,
-    periodAmount: `每期应付${toFixedAmount(first)}元`,
-    first: toFixedAmount(first),
+    periodAmount: `每期应付${billAmount}元`,
+    first: billAmount,
   };
   const agreement = document.getElementById('service-agreement');
   if (agreement) agreement.innerHTML = serviceAgreementHtml;
@@ -25,22 +28,29 @@
   });
 
   // Keep the pending state visible briefly in the offline walkthrough.
-  function showSubmitting(button, label, nextPage) {
+  function showSubmitting(button, label, nextPage, checkbox) {
+    const originalLabel = button.textContent;
+    if (checkbox) checkbox.disabled = true;
     button.disabled = true;
     button.setAttribute('aria-busy', 'true');
     button.textContent = label;
-    window.setTimeout(() => go(nextPage), 500);
-  }
+    const timer = window.setTimeout(() => go(nextPage), 500);
 
-  window.addEventListener('pageshow', (event) => {
-    if (event.persisted && document.querySelector('[aria-busy="true"]')) location.reload();
-  });
+    // 离开时清理等待中的跳转和提交状态，避免返回时恢复到提交中。
+    window.addEventListener('pagehide', () => {
+      window.clearTimeout(timer);
+      if (checkbox) checkbox.disabled = false;
+      button.removeAttribute('aria-busy');
+      button.textContent = originalLabel;
+      button.disabled = false;
+    }, { once: true });
+  }
 
   const checkbox = document.getElementById('agree-service');
   const orderButton = document.getElementById('order-pay');
   const dialog = document.getElementById('agreement-dialog');
   if (checkbox && orderButton && dialog) {
-    checkbox.addEventListener('change', () => { orderButton.disabled = !checkbox.checked; });
+    bindCheckboxState(checkbox, () => { orderButton.disabled = !checkbox.checked; });
     document.getElementById('open-agreement').addEventListener('click', () => {
       dialog.hidden = false;
       document.body.classList.add('mini-dialog-open');
@@ -51,8 +61,7 @@
     dialog.addEventListener('click', (event) => { if (event.target === dialog) close(); });
     document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !dialog.hidden) close(); });
     orderButton.addEventListener('click', () => {
-      checkbox.disabled = true;
-      showSubmitting(orderButton, '办理中', './alipay-periodic.html');
+      showSubmitting(orderButton, '办理中', './alipay-periodic.html', checkbox);
     });
   }
   const billButton = document.getElementById('bill-pay');

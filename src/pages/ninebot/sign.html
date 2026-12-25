@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>芝麻GO·月月省 · 9号购车</title>
+  <link rel="stylesheet" href="../../assets/css/ninebot.css">
+  <link rel="stylesheet" href="../../assets/css/zhima-go.css">
+  <script defer src="../../assets/js/ninebot.js"></script>
+</head>
+<body>
+  <main class="screen">
+    <h1>芝麻GO·月月省</h1>
+    <p class="credit">
+      <svg aria-hidden="true" width="13" height="14" viewBox="0 0 14 16" fill="currentColor">
+        <path fill-rule="evenodd" d="M7 0C5 3 1 5 1 10a6 6 0 0 0 12 0C13 6 10 3 7 0Zm-2 6c-.4 2 4 3 4 5.5a2.5 2.5 0 0 1-5 0c0-1 1-2 1-5.5Z"/>
+      </svg>
+      芝麻分818<span>可参与本次服务</span>
+    </p>
+
+    <section class="offer" aria-labelledby="offer-title">
+      <header>
+        <img data-product-image alt="">
+        <div>
+          <h2 id="offer-title"><span data-field="name"></span> 优享分期</h2>
+          <p data-field="periodAmount"></p>
+        </div>
+      </header>
+      <div class="details">
+        <button type="button" class="price" data-dialog="deductions" aria-haspopup="dialog" title="查看扣款计划">
+          <span class="label">价格</span>
+          <span><strong data-field="payment"></strong>（首期）</span>
+          <span class="periods">共<span data-field="terms"></span></span>
+        </button>
+        <p><span class="label">任务</span><span>连续履约<span data-field="terms"></span>，每月<span data-field="billingDay"></span>日扣款</span></p>
+        <p><span class="label">规则</span><span>若提前退出，需退回已享优惠</span></p>
+      </div>
+      <button type="button" class="exit" data-dialog="exit" aria-haspopup="dialog">
+        可在【芝麻信用–芝麻GO】中退出<span aria-hidden="true">i</span>
+      </button>
+    </section>
+
+    <button class="primary" type="button" data-submit="./order-result.html" data-pending="开通中…">同意协议 先享优惠</button>
+    <div class="consent">
+      查看<button type="button" data-dialog="zhima" aria-haspopup="dialog">《芝麻GO服务使用须知》</button><button type="button" data-dialog="authorization" aria-haspopup="dialog">《付款授权服务协议》</button>
+      <p>开通即授权乐学数科查询我的芝麻信用评估结果。</p>
+    </div>
+  </main>
+</body>
+</html>

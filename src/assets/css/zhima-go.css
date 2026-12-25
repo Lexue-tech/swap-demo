@@ -1,0 +1,74 @@
+/* 芝麻GO 开通页 */
+body { color: #333; }
+.screen {
+  padding: calc(clamp(32px, 8vh, 64px) + env(safe-area-inset-top, 0px)) 12px calc(24px + var(--bottom));
+  background: #f5f5f5;
+}
+.credit, .offer header, .price, .exit { display: flex; align-items: center; }
+h1 { font-size: 22px; font-weight: 600; }
+.credit { gap: 4px; margin-top: 4px; color: var(--blue); font-size: 13px; }
+.credit span { line-height: 1; border-left: 1px solid; margin-left: 4px; padding-left: 8px; }
+
+.offer { margin: 26px 0 24px; background: white; border-radius: 12px; padding: 0 16px; }
+.offer header { gap: 12px; padding: 24px 0; }
+.offer header img {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  object-fit: contain;
+  border: 1px solid #eee;
+  border-radius: 50%;
+}
+.offer h2 { font-size: 18px; font-weight: 600; }
+.offer header p { margin-top: 5px; color: #888; font-size: 14px; }
+.details { border-block: 1px solid #f1f1f1; padding: 15px 0 24px 14px; }
+.details p { display: flex; margin-top: 7px; }
+.details p + p { margin-top: 14px; }
+.label { width: 2.875em; flex: none; color: #999; }
+.price { text-align: left; min-height: 44px; width: 100%; }
+.price:active, .exit:active { opacity: .6; }
+.price strong { font-size: 20px; font-weight: 500; }
+.periods { margin-left: auto; color: #888; font-size: 14px; }
+.periods::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 3px 1px 4px;
+  border: solid;
+  border-width: 1px 1px 0 0;
+  transform: rotate(45deg);
+}
+.exit { width: 100%; min-height: 52px; color: #888; font-size: 14px; }
+.exit span {
+  margin-left: 5px;
+  width: 1.15em;
+  border: 1px solid;
+  border-radius: 50%;
+  font: 600 11px/1 Arial, sans-serif;
+}
+.primary { min-height: 52px; border-radius: 5px; font-weight: 400; word-spacing: .12em; }
+.consent { margin-top: 8px; color: #888; font-size: 12px; line-height: 1.7; }
+.consent button { color: var(--blue); }
+
+dialog { font-size: 15px; }
+dialog::backdrop { background: #0008; }
+dialog form {
+  height: 52px;
+  justify-content: center;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 16px;
+}
+dialog h2 { font-size: 18px; font-weight: 500; }
+dialog form button { position: absolute; right: 0; opacity: .45; }
+dialog p { color: #555; }
+
+@media (max-width: 374px) {
+  .offer { margin: 18px 0; padding: 0 12px; }
+  .offer header { padding: 16px 0; gap: 8px; }
+  .offer header img { width: 44px; height: 44px; }
+  .offer h2 { font-size: 16px; }
+  .offer header p, .periods, .exit { font-size: 12px; }
+  .details { padding: 8px 0 16px 4px; }
+  .price strong { font-size: 18px; }
+}

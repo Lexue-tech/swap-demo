@@ -1,0 +1,234 @@
+:root {
+  --blue: #1677ff;
+  --bottom: env(safe-area-inset-bottom, 0px);
+  --width: 430px;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+body, h1, h2, p, dl, dd, ol { margin: 0; }
+body {
+  background: #e9eef4;
+  font: 16px/1.45 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+}
+h1, h2 { font-size: 19px; }
+a, button, input { color: inherit; font: inherit; }
+a { text-decoration: none; }
+button { border: 0; background: transparent; padding: 0; }
+button:enabled, summary, input[type="checkbox"] { cursor: pointer; }
+:focus-visible { outline: 3px solid #4d9aff; outline-offset: 2px; }
+img { display: block; }
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+.screen {
+  position: relative;
+  width: min(100%, var(--width));
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: auto;
+  background: #fff;
+}
+.primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background: var(--blue);
+  color: #fff;
+  font-size: 18px;
+}
+.primary:disabled { background: #92c2ff; }
+.primary:active:not(:disabled) { filter: brightness(.9); }
+
+body:has(dialog[open]) { overflow: hidden; }
+dialog {
+  width: min(100%, var(--width));
+  max-width: 100%;
+  max-height: 80vh;
+  padding: 0 20px calc(22px + var(--bottom));
+  margin: auto auto 0;
+  border-radius: 10px 10px 0 0;
+  border: none;
+  color: inherit;
+}
+dialog form { position: sticky; top: 0; background: white; display: flex; align-items: center; justify-content: space-between; }
+dialog form button { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; }
+dialog p { margin-bottom: 12px; line-height: 1.7; }
+
+@media (max-width: 374px) {
+  body { font-size: 14px; }
+}
+
+/* 小程序通用布局沿用 mini-demo.css 和 mini-home.css。 */
+a.mini-button { display: grid; place-items: center; }
+a.mini-row:is(:hover, :focus-visible) strong { text-decoration: underline; }
+.mini-row strong span { color: inherit; }
+.open-plan {
+  display: inline-flex;
+  align-items: center;
+  gap: .375rem;
+  min-width: 0;
+  margin-block: -.5rem;
+  padding-block: .5rem;
+}
+.open-plan strong { text-wrap: balance; }
+.open-plan::after {
+  content: "";
+  flex: none;
+  color: #99a6b8;
+  width: .4rem;
+  height: .4rem;
+  margin-right: .125rem;
+  border: solid currentColor;
+  border-width: .09375rem .09375rem 0 0;
+  transform: rotate(45deg);
+}
+
+/* 整车订单的两行确认项共用协议样式。 */
+.mini-footer:has(.overdue-check) { padding-top: .375rem; }
+.mini-footer:has(.overdue-check) .mini-check { min-height: 32px; }
+.mini-footer:has(.overdue-check) .mini-button { margin-top: .375rem; }
+@media (max-height: 700px) {
+  .mini-order:has(.overdue-check) .mini-notes { padding-top: 0; }
+  .mini-order:has(.overdue-check) .mini-notes ol { gap: .5rem; }
+}
+
+/* 订单信息只读，操作集中在每笔订单下方。 */
+.status.unpaid { color: #c7520a; background: #fff1e6; }
+.orders .order-panel dl { grid-template-columns: 5em minmax(0, 1fr); align-items: baseline; }
+.order-panel dd strong { font-size: 1.125rem; line-height: 1.375rem; color: #17283b; }
+.bill-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: .625rem;
+  margin-top: .875rem;
+  scroll-margin-top: 65vh;
+}
+.bill-actions :is(a, button) {
+  width: 6rem;
+  min-height: 44px;
+  padding: .5rem;
+  border-radius: .375rem;
+  font-size: .875rem;
+  font-weight: 500;
+}
+.bill-actions button { border: 1px solid #d5deea; color: #33475c; }
+
+/* 小程序底部弹层。 */
+.mini-page ~ dialog {
+  padding: 0 1rem calc(1rem + var(--safe-bottom));
+  border-radius: .75rem .75rem 0 0;
+  font-size: .875rem;
+  color: var(--mini-text);
+}
+.mini-page ~ dialog::backdrop { background: rgba(0,0,0,.5); }
+.mini-page ~ dialog form { height: 3.25rem; }
+.mini-page ~ dialog h2 { font-size: 1rem; }
+.mini-page ~ dialog p { color: var(--mini-muted); }
+
+/* 服务协议沿用换电的长文阅读布局，关闭按钮固定在正文上方。 */
+#agreement-dialog { max-height: none; padding: 0; overflow: hidden; }
+#agreement-dialog .mini-sheet { height: 90dvh; }
+#agreement-dialog .mini-sheet-head button { font-family: Arial, sans-serif; line-height: 1; }
+#agreement-dialog .mini-agreement { overscroll-behavior: contain; }
+#agreement-dialog h1 { margin-bottom: 20px; text-align: center; font-size: 18px; }
+#agreement-dialog h2 { margin: 24px 0 12px; font-size: 16px; }
+#agreement-dialog p { line-height: inherit; color: inherit; }
+#agreement-dialog strong[data-field] { white-space: nowrap; }
+#agreement-dialog table { margin-bottom: 12px; }
+
+/* 弹层与协议共用同一份逾期处理条款。 */
+.overdue-rules strong { display: block; color: var(--mini-text); }
+.mini-page ~ dialog > .overdue-rules p { margin-bottom: 1rem; line-height: 1.6; color: inherit; }
+dialog > .overdue-rules strong { margin-bottom: .25rem; }
+
+/* 半屏弹窗只滚动正文，标题和关闭按钮始终可见。 */
+dialog[open]:has(> .overdue-rules) {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 50vh;
+  height: 50dvh;
+  padding-bottom: var(--safe-bottom);
+  overflow: hidden;
+}
+dialog > .overdue-rules {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* 扣款计划与缴费记录共用时间线，滚动时保留标题和汇总。 */
+dialog[open]:has(> .deductions) {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  height: 67vh;
+  height: 67dvh;
+  padding: 0 0 var(--bottom);
+  overflow: hidden;
+  color: #333;
+  border-radius: 10px 10px 0 0;
+}
+dialog:has(> .deductions) form {
+  height: 52px;
+  justify-content: center;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 0;
+}
+dialog:has(> .deductions) h2 { font-size: 18px; font-weight: 500; }
+dialog:has(> .deductions) form button { position: absolute; right: 4px; margin: 0; opacity: .45; }
+dialog .plan-summary {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 8px 18px;
+  font-size: 14px;
+  color: #657182;
+  background: #f8f9fb;
+}
+.deductions {
+  list-style: none;
+  padding: 18px 20px 0 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.deductions li {
+  display: grid;
+  grid-template-columns: 23% 1fr;
+  min-height: 64px;
+  gap: 34px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.due { text-align: right; }
+.due time { display: block; color: #999; font: 14px/1.5 Arial, sans-serif; white-space: nowrap; }
+.debit { position: relative; }
+.debit::before, .debit::after { content: ""; position: absolute; }
+.debit::before {
+  width: 9px;
+  height: 9px;
+  left: -22px;
+  top: 6px;
+  border-radius: 50%;
+  border: 1px solid #ddd;
+}
+.deductions li:not(:last-child) .debit::after {
+  width: 1px;
+  left: -17px;
+  top: 22px;
+  bottom: 0;
+  background: #e2e2e2;
+}
+.debit b { font-weight: 500; }
+.debit del { margin-left: 4px; font-size: 13px; color: #999; font-weight: 400; }
+
+dialog[open]:has(> .installment-records) { height: 50vh; height: 50dvh; }
+.installment-records li { grid-template-columns: 122px 1fr; }
+.installment-records .debit { display: flex; align-items: flex-start; justify-content: space-between; }
+.debit:has(.active)::before { border-color: #078558; background: #078558; }
+.debit:has(.unpaid)::before { border-color: #ee791d; background: #ee791d; }
+
+@media (max-width: 374px) {
+  .deductions { padding-inline: 10px 12px; }
+  .deductions li { grid-template-columns: 72px 1fr; font-size: 16px; }
+  .installment-records li { grid-template-columns: 106px 1fr; }
+  .due time { font-size: 12px; }
+}

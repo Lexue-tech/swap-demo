@@ -39,7 +39,6 @@
     <dialog id="authorization" aria-labelledby="authorization-title">
       <h2 id="authorization-title">付款授权服务协议</h2>
       <p>首期缴费 <span data-payment></span> 元。开通后，骑乐行将每隔 <span data-interval></span> 天按设置的扣款顺序收取后续费用，每期 <span data-payment></span> 元。</p>
-      <p>本页仅供演示，不会实际签约或扣款。</p>
       <form method="dialog"><button>关闭</button></form>
     </dialog>
   </main>
@@ -53,7 +52,7 @@
     });
     const toggle = document.querySelector('.switch');
     const pay = document.querySelector('.pay');
-    toggle.addEventListener('change', () => { pay.disabled = !toggle.checked; });
+    bindCheckboxState(toggle, () => { pay.disabled = !toggle.checked; });
     pay.addEventListener('click', () => { location.href = './order-result.html?state=processing'; });
   </script>
 </body>
