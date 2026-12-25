@@ -147,19 +147,57 @@ const ninebotCatalog = [
   const checkout = document.querySelector('#checkout');
   if (checkout) {
     if (!order.model) document.querySelector('.goods-poster').classList.add('simple');
+    const isInstallment = () => checkout.elements.payment.value === 'installment';
+    const label = checkout.querySelector('#checkout-label');
+    const buttonAmount = checkout.querySelector('#checkout-amount');
+    function updateCheckout() {
+      const installment = isInstallment();
+      label.textContent = installment ? '首期支付' : '立即支付';
+      buttonAmount.textContent = installment ? payment : fields.price;
+    }
+    updateCheckout();
+    checkout.addEventListener('change', updateCheckout);
+    window.addEventListener('pageshow', updateCheckout);
     checkout.onsubmit = event => {
       event.preventDefault();
-      if (checkout.elements.payment.value === 'installment') location.assign(orderUrl('./order-confirm.html'));
+      if (isInstallment()) location.assign(orderUrl('./order-confirm.html'));
     };
     return;
   }
 
+  // 浏览器后退会恢复原列表，不会经过成功页的 ?paid=2 返回链接。
+  const paymentKey = 'ninebot:paid:' + order.number;
+
+  function recordPayment() {
+    try {
+      sessionStorage.setItem(paymentKey, '2');
+    } catch {
+      // 存储不可用时仍允许完成模拟支付。
+    }
+  }
+
+  function paidPeriods() {
+    if (params.get('paid') === '2' || history.state?.paid === 2) return 2;
+    try {
+      if (!history.state?.paid) {
+        // 新列表开启一轮演示，刷新和后退则沿用当前历史记录。
+        history.replaceState({ ...history.state, paid: 1 }, '');
+        sessionStorage.removeItem(paymentKey);
+      } else if (sessionStorage.getItem(paymentKey) === '2') {
+        history.replaceState({ ...history.state, paid: 2 }, '');
+        return 2;
+      }
+    } catch {
+      // 禁用浏览器存储时仍可使用页面内的返回链接。
+    }
+    return 1;
+  }
+
   // 第一笔跟随所选商品，另外两笔用不同车型演示本期已缴费和已结清。
-  function sampleOrders() {
+  function sampleOrders(paidCount) {
     const [settled, paid] = ninebotCatalog.filter(item => item.model && item !== product);
     const paidPlan = buildPlan({ ...paid, periods: order.periods, start: order.start });
     const settledPlan = buildPlan({ ...settled, periods: 12, start: '2025-05-20' });
-    const paidCount = params.get('paid') === '2' ? 2 : 1;
     const paidDate = secondPaymentAt.slice(0, 10);
     if (paidCount === 2) bills[1].paidDate = paidDate;
     paidPlan.bills[1].paidDate = paidDate;
@@ -197,8 +235,19 @@ const ninebotCatalog = [
       </article>`;
   }
 
-  const orders = document.querySelector('.orders') ? sampleOrders() : [];
-  if (orders.length) renderOrderList(orders, orderRow);
+  let orders = [];
+  if (document.querySelector('.orders')) {
+    const showOrders = () => {
+      const paidCount = paidPeriods();
+      if (orders[0]?.paidCount === paidCount) return;
+      orders = sampleOrders(paidCount);
+      renderOrderList(orders, orderRow);
+    };
+    showOrders();
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) showOrders();
+    });
+  }
 
   function installmentRow({ period, dueDate, paidDate, fen }, detail, dateLabel = '') {
     const date = paidDate ?? dueDate;
@@ -299,10 +348,12 @@ const ninebotCatalog = [
       consents.forEach(input => { input.disabled = true; });
       submit.textContent = submit.dataset.pending;
       const target = orderUrl(submit.dataset.submit);
-      setTimeout(() => {
+      const timer = setTimeout(() => {
+        if (submit.closest('.mini-bill-action')) recordPayment();
         if (confirming) location.assign(target);
         else location.replace(target);
       }, 500);
+      window.addEventListener('pagehide', () => clearTimeout(timer), { once: true });
     };
   }
 })();

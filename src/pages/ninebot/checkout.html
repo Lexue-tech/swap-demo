@@ -78,7 +78,9 @@
         </label>
       </section>
       <footer class="dock">
-        <button class="primary orange" type="submit">立即支付 <strong data-field="price"></strong></button>
+        <button class="primary orange" type="submit" aria-live="polite" aria-atomic="true">
+          <span id="checkout-label"></span> <strong id="checkout-amount"></strong>
+        </button>
       </footer>
     </form>
   </main>
