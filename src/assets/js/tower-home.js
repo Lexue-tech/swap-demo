@@ -8,38 +8,27 @@
   const home = document.querySelector('#home');
   const authError = document.querySelector('#auth-error');
   const panels = document.querySelectorAll('.order-panel > div');
-  const rows = document.querySelector('#order-rows');
-  const expand = document.querySelector('.expand-orders');
-  const collapsedCount = 2;
 
-  function renderOrders(expanded) {
-    const visibleOrders = expanded ? orders : orders.slice(0, collapsedCount);
-    rows.innerHTML = visibleOrders.map(order => {
-      const active = order.fulfillmentStatus === 'ACTIVE';
-      return `
-        <article>
-          <header>
-            <h3>${installmentPackage.name}</h3>
-            <span class="status${active ? ' active' : ''}">${active ? '进行中' : '已结束'}</span>
-          </header>
-          <dl>
-            <dt>订单编号</dt><dd>${order.applicationNo}</dd>
-            <dt>下单时间</dt><dd>${order.createdAt}</dd>
-          </dl>
-        </article>`;
-    }).join('');
-    const remaining = orders.length - collapsedCount;
-    expand.hidden = remaining <= 0;
-    expand.setAttribute('aria-expanded', String(expanded));
-    expand.querySelector('span').textContent = expanded ? '收起' : `展开剩余 ${remaining} 笔`;
+  function orderRow(order) {
+    const active = order.fulfillmentStatus === 'ACTIVE';
+    return `
+      <article>
+        <header>
+          <h3>${installmentPackage.name}</h3>
+          <span class="status${active ? ' active' : ''}">${active ? '进行中' : '已结束'}</span>
+        </header>
+        <dl>
+          <dt>订单编号</dt><dd>${order.applicationNo}</dd>
+          <dt>下单时间</dt><dd>${order.createdAt}</dd>
+        </dl>
+      </article>`;
   }
-  expand.onclick = () => renderOrders(expand.getAttribute('aria-expanded') !== 'true');
 
   function showHome(state) {
     authError.hidden = state !== 'auth-error';
     home.hidden = state === 'auth-error';
     for (const panel of panels) panel.hidden = panel.id !== state;
-    if (state === 'orders') renderOrders(false);
+    if (state === 'orders') renderOrderList(orders, orderRow);
   }
 
   document.querySelector('#retry-auth').onclick = () => showHome('orders');

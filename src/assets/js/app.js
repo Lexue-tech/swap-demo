@@ -33,27 +33,16 @@ function readOrder() {
   return {};
 }
 
-function updateAmountText(selector, value) {
-  const el = document.querySelector(selector);
-  if (el) {
-    el.textContent = value;
-  }
-}
-
 function go(url) {
   window.location.href = url;
 }
 
-function toFixedAmount(num) {
-  return Number(num).toFixed(2);
+// 浏览器前进、后退时可能自动恢复勾选状态，但不触发 change。
+function bindCheckboxState(checkbox, sync) {
+  checkbox.addEventListener('change', sync);
+  window.addEventListener('pageshow', sync);
 }
 
-function showToast(text) {
-  const toast = document.createElement("div");
-  toast.className = "toast";
-  toast.textContent = text;
-  document.body.appendChild(toast);
-  setTimeout(() => {
-    toast.remove();
-  }, 2200);
+function toFixedAmount(num) {
+  return Number(num).toFixed(2);
 }

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>高德收银台 · 小牛购车</title>
-  <link rel="stylesheet" href="../../assets/css/niu.css">
+  <title>高德收银台 · 9号购车</title>
+  <link rel="stylesheet" href="../../assets/css/ninebot.css">
   <link rel="stylesheet" href="../../assets/css/gaode.css">
-  <script defer src="../../assets/js/niu.js"></script>
+  <script defer src="../../assets/js/ninebot.js"></script>
 </head>
 <body>
   <main class="screen checkout">
@@ -34,14 +34,14 @@
       </a>
       <div class="goods">
         <div class="goods-poster" aria-hidden="true">
-          <b>niu 小牛电动</b>
+          <img class="brand" src="../../assets/images/ninebot/logo.png" alt="">
           <strong data-field="model"></strong>
-          <span data-field="category"></span>
+          <span>电动摩托车</span>
           <img data-product-image alt="">
-          <div><b>全国联保</b>小牛电动 · 高德团购</div>
+          <div><b>全国联保</b>9号电动车</div>
         </div>
         <div class="goods-info">
-          <h2 data-field="checkoutTitle"></h2>
+          <h2 data-field="title"></h2>
           <div class="limits more"><span>每人限购 1 张</span><span>不与店内其他优惠同享</span></div>
           <div class="quantity">
             <strong><span data-field="price"></span>/件</strong>
@@ -69,16 +69,18 @@
       <section class="card payment-options" role="radiogroup" aria-label="支付方式">
         <label>
           <img src="../../assets/icons/alipay-circle.svg" alt="">支付宝支付
-          <input type="radio" name="payment" value="alipay" checked>
+          <input type="radio" name="payment" value="alipay">
         </label>
         <label>
           <img src="../../assets/images/qilexing-logo.png" alt="">优享分期
-          <input type="radio" name="payment" value="installment" aria-describedby="installment-plan">
+          <input type="radio" name="payment" value="installment" checked aria-describedby="installment-plan">
           <small id="installment-plan" data-field="plan" aria-hidden="true"></small>
         </label>
       </section>
       <footer class="dock">
-        <button class="primary orange" type="submit">立即支付 <strong data-field="price"></strong></button>
+        <button class="primary orange" type="submit" aria-live="polite" aria-atomic="true">
+          <span id="checkout-label"></span> <strong id="checkout-amount"></strong>
+        </button>
       </footer>
     </form>
   </main>

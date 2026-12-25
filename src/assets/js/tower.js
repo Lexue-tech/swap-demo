@@ -84,7 +84,7 @@ function initShop() {
     event.currentTarget.setAttribute('aria-expanded', String(!filters.inert));
     event.currentTarget.textContent = filters.inert ? '筛选展示' : '收起';
   };
-  agree.addEventListener('change', sync);
+  bindCheckboxState(agree, sync);
   pay.onclick = () => { location.href = './tower-cashier.html?package=' + selected.id; };
   render();
 }
