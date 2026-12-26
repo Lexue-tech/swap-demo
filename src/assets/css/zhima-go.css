@@ -1,8 +1,15 @@
 /* 芝麻GO 开通页 */
 body { color: #333; }
 .screen {
-  padding: calc(clamp(32px, 8vh, 64px) + env(safe-area-inset-top, 0px)) 12px calc(24px + var(--bottom));
+  --top: env(safe-area-inset-top, 0px);
+  padding: var(--top) 12px calc(24px + var(--bottom));
   background: #f5f5f5;
+}
+.page-nav {
+  position: sticky;
+  top: var(--top);
+  margin: 0 -12px 16px;
+  background-color: inherit;
 }
 .credit, .offer header, .price, .exit { display: flex; align-items: center; }
 h1 { font-size: 22px; font-weight: 600; }
