@@ -1,2 +1,42 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>确认缴费</title><link rel="stylesheet" href="../../assets/css/mini-demo.css"><link rel="stylesheet" href="../../assets/css/page-nav.css"></head><body><main class="mini-page"><header class="page-nav"><button class="page-back" type="button" onclick="history.back()" aria-label="返回"></button><h1>确认缴费</h1></header><section class="mini-amount"><div class="mini-amount-card"><div class="mini-amount-label">本期应付</div><div class="mini-amount-value"><span>¥</span><strong data-order="billAmount">252.00</strong></div></div></section><section class="mini-details"><div class="mini-row"><span>订单编号</span><strong data-order="orderNo"></strong></div><div class="mini-row"><span>商品名称</span><strong data-order="packageName"></strong></div><div class="mini-row"><span>本期到期日</span><strong data-order="dueDate">2027-01-14</strong></div><div class="mini-row"><span>缴费期数</span><strong data-order="billPeriod">第3/3期</strong></div></section><section class="mini-bill-action"><button class="mini-button" id="bill-pay" type="button">立即支付</button><p>支付成功后，本期账单将结清，系统不会重复扣款。</p></section></main><script src="../../assets/js/app.js"></script><script src="../../assets/js/mini-demo.js"></script></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>确认缴费</title>
+  <link rel="stylesheet" href="../../assets/css/tower-mini.css">
+  <link rel="stylesheet" href="../../assets/css/page-nav.css">
+  <script defer src="../../assets/js/app.js"></script>
+  <script defer src="../../assets/js/mini-demo.js"></script>
+</head>
+<body>
+  <main class="mini-page">
+    <header class="page-nav">
+      <button type="button" class="page-back" onclick="history.back()" aria-label="返回"></button>
+      <h1>确认缴费</h1>
+    </header>
+    <div class="mini-scroll">
+      <section class="mini-amount">
+        <h2 class="mini-amount-label">本期应付</h2>
+        <div class="mini-amount-value"><span>¥</span><strong data-order="billAmount"></strong></div>
+      </section>
+      <dl class="mini-details">
+        <div class="mini-row"><dt>商品名称</dt><dd data-order="packageName"></dd></div>
+        <div class="mini-row"><dt>订单编号</dt><dd data-order="orderNo"></dd></div>
+        <div class="mini-row"><dt>缴费期数</dt><dd data-order="billPeriod"></dd></div>
+        <div class="mini-row"><dt>本期到期日</dt><dd data-order="dueDate"></dd></div>
+      </dl>
+      <section class="mini-notes">
+        <h2>缴费说明</h2>
+        <ol>
+          <li id="payment-window">请确认本期账单金额和缴费期数。</li>
+          <li>支付成功后，本期账单将结清，系统不会重复扣款。</li>
+        </ol>
+      </section>
+    </div>
+    <footer class="mini-footer">
+      <button class="mini-button" id="bill-pay" type="button">立即支付</button>
+    </footer>
+  </main>
+</body>
+</html>

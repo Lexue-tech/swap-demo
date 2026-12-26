@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>我的订单 · 骑乐行</title>
-  <link rel="stylesheet" href="../../assets/css/mini-demo.css">
+  <title>我的分期订单 · 骑乐行</title>
+  <link rel="stylesheet" href="../../assets/css/tower-mini.css">
   <link rel="stylesheet" href="../../assets/css/page-nav.css">
-  <link rel="stylesheet" href="../../assets/css/mini-home.css">
+  <link rel="stylesheet" href="../../assets/css/tower-home.css">
   <script defer src="../../assets/js/app.js"></script>
   <script defer src="../../assets/js/mini-home.js"></script>
   <script defer src="../../assets/js/tower-home.js"></script>
@@ -18,21 +18,24 @@
       <h1>骑乐行</h1>
     </header>
 
-    <section id="auth-error" class="auth-error" hidden>
-      <div class="mini-status-icon is-warning" aria-hidden="true"></div>
-      <h2>身份认证失败</h2>
-      <p>请重新认证后查看订单。</p>
-      <button class="mini-button" id="retry-auth">重试</button>
+    <section id="auth-error" class="mini-scroll" hidden>
+      <div class="mini-result-heading">
+        <div class="mini-status-icon is-warning" aria-hidden="true"></div>
+        <h2>身份认证失败</h2>
+        <p>请重新认证后查看订单。</p>
+      </div>
     </section>
+    <footer class="mini-footer" id="auth-actions" hidden>
+      <button type="button" class="mini-button" id="retry-auth">重试</button>
+    </footer>
 
-    <div id="home" hidden>
+    <div id="home" class="mini-scroll" hidden>
       <section class="orders-hero">
-        <img src="../../assets/images/home/phone.png" alt="">
-        <h2>我的订单</h2>
-        <p>查看当前支付宝账号的换电订单</p>
+        <h2>我的分期订单</h2>
+        <p>查看与当前支付宝账号关联的订单</p>
       </section>
       <div class="home-panels">
-        <section class="order-panel" aria-label="换电订单" aria-live="polite">
+        <section class="order-panel" aria-label="订单列表" aria-live="polite">
           <div id="orders" hidden>
             <div id="order-rows"></div>
             <button class="expand-orders" aria-expanded="false" aria-controls="order-rows" hidden>
@@ -56,19 +59,19 @@
           <div>
             <button aria-expanded="false" aria-controls="missing-order">为什么查不到我的订单？</button>
             <div id="missing-order" aria-hidden="true">
-              <p>这里只显示与当前支付宝账号关联的换电订单。如果刚刚下单，请稍后再查看。</p>
+              <p>这里只显示与当前支付宝账号关联的订单。如果刚刚下单，请稍后再查看。</p>
             </div>
           </div>
           <div>
             <button aria-expanded="false" aria-controls="order-number">在哪里查看订单编号？</button>
             <div id="order-number" aria-hidden="true">
-              <p>在订单列表中找到对应的套餐，套餐名称下方会显示订单编号和下单时间。</p>
+              <p>在订单列表中，商品名称下方可查看订单编号和下单时间。</p>
             </div>
           </div>
           <div>
             <button aria-expanded="false" aria-controls="order-status">订单状态没有更新怎么办？</button>
             <div id="order-status" aria-hidden="true">
-              <p>如果刚办理或结束套餐，请稍后重新进入「我的订单」查看最新状态。</p>
+              <p>如果订单状态刚刚发生变化，请稍后重新进入查看。</p>
             </div>
           </div>
         </section>
