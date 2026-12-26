@@ -105,6 +105,7 @@ const ninebotCatalog = [
   }
 
   const { principalFen, feeFen, totalFen, bills } = buildPlan(order);
+  const pendingOrder = { ...order, bills, current: 2, paidCount: 1 };
   const amount = formatFen(bills[0].fen);
   const payment = '¥' + amount;
   const finalAmount = formatFen(bills[order.periods - 1].fen);
@@ -130,7 +131,8 @@ const ninebotCatalog = [
     fee: formatFen(feeFen) + '元',
     periodAmount,
     periodYuan: amount + '元',
-    billPeriod: '第2/' + terms,
+    finalPeriodYuan: finalAmount + '元',
+    billPeriod: `第${pendingOrder.current}/${terms}`,
     remaining: order.periods - 1,
     secondDue: bills[1].dueDate,
     paidAt: secondPaymentAt,
@@ -139,10 +141,21 @@ const ninebotCatalog = [
     if (order.model) node.hidden = false;
     else node.remove();
   });
+  if (!hasAdjustment) {
+    document.querySelectorAll('[data-adjustment-only]').forEach(node => node.remove());
+  }
   fillFields(fields);
+  const agreementKey = 'ninebot:agreement:' + order.number;
   if (document.querySelector('[data-agreement-reading]')) {
     const button = document.querySelector('#confirm-agreement');
-    const requiredMs = 10000;
+    const fromOrder = location.hash === '#order';
+    if (fromOrder) {
+      document.querySelector('.page-back').onclick = event => {
+        event.preventDefault();
+        history.back();
+      };
+    }
+    const requiredMs = 5000;
     let elapsed = 0;
     let visibleSince = null;
     let timer;
@@ -152,7 +165,7 @@ const ninebotCatalog = [
       button.disabled = remaining > 0;
       button.textContent = remaining
         ? `请阅读协议（${remaining}秒）`
-        : '我已阅读并同意，继续办理';
+        : '我已阅读并同意';
     }
     function pause() {
       if (visibleSince !== null) {
@@ -182,7 +195,15 @@ const ninebotCatalog = [
       if (readMs() < requiredMs || button.disabled) return;
       button.disabled = true;
       clearInterval(timer);
-      location.assign(orderUrl('./sign.html'));
+      try {
+        sessionStorage.setItem(agreementKey, 'accepted');
+      } catch {
+        button.textContent = '请允许浏览器存储后重试';
+        button.disabled = false;
+        return;
+      }
+      if (fromOrder) history.back();
+      else location.replace(orderUrl('./order-confirm.html' + location.hash));
     });
     start();
     return;
@@ -240,28 +261,27 @@ const ninebotCatalog = [
     return 1;
   }
 
-  // 第一笔跟随所选商品，另外两笔用不同车型演示本期已缴费和已结清。
+  // 第一笔跟随所选商品，另外两笔用不同车型演示进行中和已结束的订单。
   function sampleOrders(paidCount) {
     const [settled, paid] = ninebotCatalog.filter(item => item.model && item !== product);
+    const settledStart = '2025-05-20';
     const paidPlan = buildPlan({ ...paid, periods: order.periods, start: order.start });
-    const settledPlan = buildPlan({ ...settled, periods: 12, start: '2025-05-20' });
+    const settledPlan = buildPlan({ ...settled, periods: 12, start: settledStart });
     const paidDate = secondPaymentAt.slice(0, 10);
     if (paidCount === 2) bills[1].paidDate = paidDate;
     paidPlan.bills[1].paidDate = paidDate;
     return [
-      { ...order, bills, current: 2, paidCount },
-      { ...paid, bills: paidPlan.bills, current: 2, paidCount: 2 },
-      { ...settled, number: 'NB052016', bills: settledPlan.bills, current: 12, paidCount: 12 },
+      { ...pendingOrder, paidCount, createdAt: `${order.start} 10:26` },
+      { ...paid, bills: paidPlan.bills, current: 2, paidCount: 2, createdAt: `${order.start} 09:12` },
+      { ...settled, number: 'NB052016', bills: settledPlan.bills, current: 12, paidCount: 12, createdAt: `${settledStart} 14:35` },
     ];
   }
 
   function orderRow(entry, index) {
-    const { name, number, bills, current, paidCount } = entry;
-    const due = current > paidCount;
-    const bill = bills[paidCount];
-    const prefix = due ? '本期' : '下期';
+    const { name, number, createdAt, bills, current, paidCount } = entry;
+    const due = current > paidCount ? bills[current - 1] : null;
     const [state, tone] = due ? ['待缴费', 'unpaid']
-      : bill ? ['本期已缴费', 'active'] : ['已结清', ''];
+      : paidCount === bills.length ? ['已结束', ''] : ['进行中', 'active'];
     return `
       <article aria-labelledby="order-${index}">
         <header>
@@ -269,14 +289,15 @@ const ninebotCatalog = [
           <span class="status ${tone}">${state}</span>
         </header>
         <dl>
-          <dt>订单编号</dt><dd>${number}</dd>
-          <dt>缴费期数</dt><dd>${due ? '第' : ''}${current}/${bills.length}期</dd>
-          ${bill ? `
-            <dt>${prefix}应付</dt><dd><strong>¥${formatFen(bill.fen)}</strong></dd>
-            <dt>${prefix}到期日</dt><dd><time datetime="${bill.dueDate}">${bill.dueDate}</time></dd>` : ''}
+          <div class="mini-row"><dt>订单编号</dt><dd>${number}</dd></div>
+          <div class="mini-row"><dt>下单时间</dt><dd>${createdAt}</dd></div>
+          <div class="mini-row"><dt>缴费期数</dt><dd>${due ? '第' : ''}${current}/${bills.length}期</dd></div>
+          ${due ? `
+            <div class="mini-row"><dt>本期应付</dt><dd class="bill-amount">¥${formatFen(due.fen)}</dd></div>
+            <div class="mini-row"><dt>本期到期日</dt><dd><time datetime="${due.dueDate}">${due.dueDate}</time></dd></div>` : ''}
         </dl>
         <div class="bill-actions"${due ? ' id="pay-bill"' : ''}>
-          <button type="button" data-dialog="records" data-index="${index}" aria-haspopup="dialog">缴费记录</button>
+          <button type="button" class="mini-button outline" data-dialog="records" data-index="${index}" aria-label="${name} 缴费记录" aria-haspopup="dialog">缴费记录</button>
           ${due ? `<a class="mini-button" href="${orderUrl('./bill-detail.html')}">去缴费</a>` : ''}
         </div>
       </article>`;
@@ -333,7 +354,8 @@ const ninebotCatalog = [
 
   function openSheet(key, index) {
     const sheets = {
-      records: () => installmentRecords(orders[index]),
+      records: () => installmentRecords(index === undefined ? pendingOrder : orders[index]),
+      overdue: () => ['逾期锁车及车辆归还规则', document.querySelector('#agreement-dialog .overdue-rules').outerHTML],
       deductions: deductionPlan,
       exit: () => ['提前退出说明', `
         <p>在支付宝进入「芝麻信用」中的「芝麻GO」，找到「${order.name} 优享分期」，查看退出方式。</p>
@@ -364,12 +386,66 @@ const ninebotCatalog = [
     if (button) openSheet(button.dataset.dialog, button.dataset.index);
   });
 
+  const agreementDialog = document.querySelector('#agreement-dialog');
+  if (agreementDialog) {
+    document.querySelector('#open-agreement').onclick = () => {
+      agreementDialog.showModal();
+      agreementDialog.querySelector('.rules-content').scrollTop = 0;
+    };
+    document.querySelector('#close-agreement').onclick = () => agreementDialog.close();
+    agreementDialog.onclick = event => {
+      if (event.target === agreementDialog) agreementDialog.close();
+    };
+  }
+
+  function bindOrderConsents(syncControls) {
+    const overdue = document.querySelector('#acknowledge-overdue');
+    const authorization = document.querySelector('#overdue-authorization');
+    const service = document.querySelector('#agree-service');
+    if (overdue) {
+      overdue.onclick = event => {
+        if (!overdue.checked) return;
+        event.preventDefault();
+        authorization.returnValue = '';
+        authorization.showModal();
+      };
+      authorization.onclick = event => {
+        if (event.target === authorization) authorization.close();
+      };
+      authorization.onclose = () => {
+        overdue.checked = authorization.returnValue === 'accept';
+        syncControls();
+      };
+    }
+    service.onclick = event => {
+      if (!service.checked) return;
+      event.preventDefault();
+      history.replaceState({ reading: true, overdue: !!overdue?.checked }, '');
+      location.assign(orderUrl('./agreement.html#order'));
+    };
+    window.addEventListener('pageshow', () => {
+      if (history.state?.reading) {
+        if (overdue) overdue.checked = history.state.overdue;
+        history.replaceState(null, '');
+      }
+      try {
+        if (sessionStorage.getItem(agreementKey) === 'accepted') {
+          sessionStorage.removeItem(agreementKey);
+          service.checked = true;
+        }
+      } catch {
+        service.checked = false;
+      }
+    });
+  }
+
   const submit = document.querySelector('[data-submit]');
   if (submit) {
     const consents = [...document.querySelectorAll('.mini-check input')];
     const confirming = !!submit.closest('.mini-order');
     const syncControls = () => { submit.disabled = consents.some(input => !input.checked); };
     consents.forEach(input => { input.onchange = syncControls; });
+    if (confirming) bindOrderConsents(syncControls);
     syncControls();
     window.addEventListener('pageshow', event => {
       if (event.persisted && submit.hasAttribute('aria-busy')) return location.reload();
@@ -379,6 +455,7 @@ const ninebotCatalog = [
       submit.disabled = true;
       submit.setAttribute('aria-busy', 'true');
       consents.forEach(input => { input.disabled = true; });
+      document.querySelectorAll('.mini-check button').forEach(button => { button.disabled = true; });
       submit.textContent = submit.dataset.pending;
       const target = orderUrl(submit.dataset.submit);
       const timer = setTimeout(() => {

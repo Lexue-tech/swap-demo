@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>订单结果</title>
   <link rel="stylesheet" href="../../assets/css/ninebot.css">
-  <link rel="stylesheet" href="../../assets/css/mini-demo.css">
+  <link rel="stylesheet" href="../../assets/css/tower-mini.css">
   <link rel="stylesheet" href="../../assets/css/page-nav.css">
   <script defer src="../../assets/js/ninebot.js"></script>
 </head>
@@ -15,24 +15,24 @@
       <a class="page-back" href="./store.html" aria-label="返回高德"></a>
       <h1>订单结果</h1>
     </header>
-    <section class="mini-result-heading">
-      <div class="mini-status-icon" aria-hidden="true"></div>
-      <h1>办理成功</h1>
-      <p>首期费用已支付，芝麻GO已开通</p>
-    </section>
-    <section class="mini-result-details">
-      <a class="mini-row" href="./orders.html" data-order-link title="查看我的订单">
-        <span>订单编号</span><strong data-field="number"></strong>
-      </a>
-      <div class="mini-row"><span>商品名称</span><strong data-field="name"></strong></div>
-      <div class="mini-row"><span>合约总金额</span><strong><span data-field="contractAmount"></span>元</strong></div>
-      <div class="mini-row"><span>首期应付金额</span><strong data-field="periodYuan"></strong></div>
-      <div class="mini-row"><span>订单期数</span><strong data-field="terms"></strong></div>
-      <div class="mini-row"><span>办理完成时间</span><strong><span data-field="start"></span> 10:30:00</strong></div>
-    </section>
-    <div class="mini-result-action">
-      <a class="mini-button" href="../../index.html">返回</a>
+    <div class="mini-scroll">
+      <section class="mini-result-heading" role="status">
+        <div class="mini-status-icon" aria-hidden="true"></div>
+        <h2>办理成功</h2>
+        <p>首期费用已支付，分期办理成功</p>
+      </section>
+      <dl class="mini-details">
+        <div class="mini-row"><dt>订单编号</dt><dd data-field="number"></dd></div>
+        <div class="mini-row"><dt>商品名称</dt><dd data-field="name"></dd></div>
+        <div class="mini-row"><dt>合约总金额</dt><dd><span data-field="contractAmount"></span>元</dd></div>
+        <div class="mini-row"><dt>首期应付金额</dt><dd data-field="periodYuan"></dd></div>
+        <div class="mini-row"><dt>分期期数</dt><dd data-field="terms"></dd></div>
+        <div class="mini-row"><dt>办理完成时间</dt><dd><span data-field="start"></span> 10:30:00</dd></div>
+      </dl>
     </div>
+    <footer class="mini-footer mini-result-action">
+      <a class="mini-button" href="../../index.html">返回</a>
+    </footer>
   </main>
 </body>
 </html>

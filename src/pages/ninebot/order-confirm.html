@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>订单确认</title>
   <link rel="stylesheet" href="../../assets/css/ninebot.css">
-  <link rel="stylesheet" href="../../assets/css/mini-demo.css">
+  <link rel="stylesheet" href="../../assets/css/tower-mini.css">
   <link rel="stylesheet" href="../../assets/css/page-nav.css">
+  <script defer src="../../assets/js/ninebot-agreement.js"></script>
   <script defer src="../../assets/js/ninebot.js"></script>
 </head>
 <body>
@@ -15,36 +16,82 @@
       <a class="page-back" href="./checkout.html" data-order-link aria-label="返回"></a>
       <h1>订单确认</h1>
     </header>
-    <section class="mini-amount">
-      <div class="mini-amount-card">
-        <div class="mini-amount-label">合约总金额</div>
+    <div class="mini-scroll">
+      <section class="mini-amount">
+        <h2 class="mini-amount-label">合约总金额</h2>
         <div class="mini-amount-value"><span>¥</span><strong data-field="contractAmount"></strong></div>
-      </div>
-    </section>
-    <section class="mini-details">
-      <div class="mini-row"><span>订单编号</span><strong data-field="number"></strong></div>
-      <div class="mini-row"><span>商品名称</span><strong data-field="name"></strong></div>
-      <div class="mini-row"><span>商品金额</span><strong data-field="principal"></strong></div>
-      <div class="mini-row"><span>服务费</span><strong data-field="fee"></strong></div>
-      <div class="mini-row"><span>订单期数</span><strong data-field="terms"></strong></div>
-      <div class="mini-row">
-        <span>每期金额</span>
-        <button type="button" class="open-plan" data-dialog="deductions" aria-haspopup="dialog" title="查看扣款计划">
-          <strong data-field="plan"></strong>
-        </button>
-      </div>
-    </section>
-    <section class="mini-notes">
-      <strong>办理说明</strong>
-      <ol>
-        <li>请确认商品及费用信息，阅读服务协议后办理。</li>
-        <li>本次需支付首期费用 <span data-field="amount"></span>元。</li>
-        <li>后续各期费用请按账单约定及时缴纳。</li>
-      </ol>
-    </section>
+      </section>
+      <dl class="mini-details">
+        <div class="mini-row"><dt>订单编号</dt><dd data-field="number"></dd></div>
+        <div class="mini-row"><dt>商品名称</dt><dd data-field="name"></dd></div>
+        <div class="mini-row"><dt>商品金额</dt><dd data-field="principal"></dd></div>
+        <div class="mini-row"><dt>服务费</dt><dd data-field="fee"></dd></div>
+        <div class="mini-row"><dt>分期期数</dt><dd data-field="terms"></dd></div>
+        <div class="mini-row plan-amount">
+          <dt>每期金额</dt>
+          <dd>
+            <button type="button" class="open-plan" data-dialog="deductions" aria-haspopup="dialog" title="查看扣款计划">
+              <span class="plan-amounts">
+                <span class="plan-period" data-adjustment-only>前<span data-field="remaining"></span>期</span>
+                <span data-field="periodYuan"></span>
+                <span class="plan-period" data-adjustment-only>第<span data-field="terms"></span></span>
+                <span data-field="finalPeriodYuan" data-adjustment-only></span>
+              </span>
+            </button>
+          </dd>
+        </div>
+      </dl>
+      <section class="mini-notes">
+        <h2>办理说明</h2>
+        <ol>
+          <li>请确认商品及分期费用信息，阅读服务协议后办理。</li>
+          <li>本次需支付首期费用 <span data-field="amount"></span>元。</li>
+          <li>后续各期费用请按账单约定及时缴纳。</li>
+        </ol>
+      </section>
+    </div>
     <footer class="mini-footer">
-      <button type="button" class="mini-button" data-submit="./agreement.html" data-pending="加载中">确认订单</button>
+      <div class="mini-check" data-vehicle-only hidden>
+        <label><input id="acknowledge-overdue" type="checkbox" aria-describedby="overdue-link" aria-haspopup="dialog" aria-controls="overdue-authorization" autocomplete="off" required>我已知晓</label>
+        <button type="button" class="mini-link" id="overdue-link" data-dialog="overdue" aria-haspopup="dialog">《逾期锁车及车辆归还规则》</button>
+        <label for="acknowledge-overdue" aria-hidden="true"></label>
+      </div>
+      <div class="mini-check">
+        <label><input id="agree-service" type="checkbox" aria-describedby="open-agreement" autocomplete="off" required>我已阅读并同意</label>
+        <button type="button" class="mini-link" id="open-agreement" aria-haspopup="dialog" aria-controls="agreement-dialog">《<span data-field="agreement"></span>》</button>
+        <label for="agree-service" aria-hidden="true"></label>
+      </div>
+      <button type="button" class="mini-button" data-submit="./sign.html" data-pending="办理中" disabled>我已知晓业务，去办理</button>
     </footer>
+    <dialog id="overdue-authorization" data-vehicle-only hidden aria-labelledby="authorization-title" aria-describedby="authorization-summary">
+      <div class="authorization-body">
+        <svg aria-hidden="true" viewBox="0 0 32 32">
+          <circle cx="16" cy="16" r="16" fill="currentColor"/>
+          <path fill="white" d="M14 9a2 2 0 0 1 4 0l-.4 8a1.6 1.6 0 0 1-3.2 0Z"/>
+          <circle cx="16" cy="23" r="2.1" fill="white"/>
+        </svg>
+        <h2 id="authorization-title">重要授权提示</h2>
+        <p id="authorization-summary">您将授权河北乐学数字科技有限公司，在您<strong>逾期超过 15 天</strong>时，对您的车辆进行<strong>远程锁车和拖车回收</strong>。</p>
+        <h3>这意味着</h3>
+        <ul>
+          <li>您的车辆可能无法正常使用。</li>
+          <li>第三方可能拖走并处置您的车辆。</li>
+          <li>处置款优先用于还款，不足部分仍由您承担。</li>
+        </ul>
+      </div>
+      <form method="dialog">
+        <button value="decline" autofocus>暂不同意</button>
+        <button value="accept">同意并继续</button>
+      </form>
+    </dialog>
+    <dialog id="agreement-dialog" aria-labelledby="agreement-title">
+      <section class="mini-sheet">
+        <header class="mini-sheet-head">
+          <button type="button" id="close-agreement" aria-label="关闭协议" autofocus>×</button>
+        </header>
+        <article class="mini-agreement rules-content" aria-labelledby="agreement-title" tabindex="0"></article>
+      </section>
+    </dialog>
   </main>
 </body>
 </html>

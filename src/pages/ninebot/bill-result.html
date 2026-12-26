@@ -3,33 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>缴费成功</title>
+  <title>缴费结果</title>
   <link rel="stylesheet" href="../../assets/css/ninebot.css">
-  <link rel="stylesheet" href="../../assets/css/mini-demo.css">
+  <link rel="stylesheet" href="../../assets/css/tower-mini.css">
   <link rel="stylesheet" href="../../assets/css/page-nav.css">
   <script defer src="../../assets/js/ninebot.js"></script>
 </head>
 <body>
   <main class="mini-page">
     <header class="page-nav">
-      <a class="page-back" href="./orders.html?paid=2" data-order-link aria-label="返回我的订单"></a>
+      <a class="page-back" href="./orders.html?paid=2" data-order-link aria-label="返回我的分期订单"></a>
       <h1>缴费结果</h1>
     </header>
-    <section class="mini-result-heading">
-      <div class="mini-status-icon" aria-hidden="true"></div>
-      <h1>支付成功</h1>
-      <p>本期费用已缴清</p>
-    </section>
-    <section class="mini-result-details">
-      <div class="mini-row"><span>订单编号</span><strong data-field="number"></strong></div>
-      <div class="mini-row"><span>商品名称</span><strong data-field="name"></strong></div>
-      <div class="mini-row"><span>账单金额</span><strong data-field="periodYuan"></strong></div>
-      <div class="mini-row"><span>缴费期数</span><strong data-field="billPeriod"></strong></div>
-      <div class="mini-row"><span>支付时间</span><strong data-field="paidAt"></strong></div>
-    </section>
-    <div class="mini-result-action">
-      <a class="mini-button" href="./orders.html?paid=2" data-order-link>返回</a>
+    <div class="mini-scroll">
+      <section class="mini-result-heading" role="status">
+        <div class="mini-status-icon" aria-hidden="true"></div>
+        <h2>支付成功</h2>
+        <p>本期费用已缴清</p>
+      </section>
+      <dl class="mini-details">
+        <div class="mini-row"><dt>订单编号</dt><dd data-field="number"></dd></div>
+        <div class="mini-row"><dt>商品名称</dt><dd data-field="name"></dd></div>
+        <div class="mini-row"><dt>账单金额</dt><dd data-field="periodYuan"></dd></div>
+        <div class="mini-row"><dt>缴费期数</dt><dd data-field="billPeriod"></dd></div>
+        <div class="mini-row"><dt>支付时间</dt><dd data-field="paidAt"></dd></div>
+      </dl>
     </div>
+    <footer class="mini-footer mini-result-action">
+      <a class="mini-button" href="./orders.html?paid=2" data-order-link>返回</a>
+    </footer>
   </main>
 </body>
 </html>

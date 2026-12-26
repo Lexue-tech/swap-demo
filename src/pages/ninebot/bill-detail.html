@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>确认缴费</title>
   <link rel="stylesheet" href="../../assets/css/ninebot.css">
-  <link rel="stylesheet" href="../../assets/css/mini-demo.css">
+  <link rel="stylesheet" href="../../assets/css/tower-mini.css">
   <link rel="stylesheet" href="../../assets/css/page-nav.css">
+  <link rel="stylesheet" href="../../assets/css/tower-home.css">
   <script defer src="../../assets/js/ninebot.js"></script>
 </head>
 <body>
@@ -15,22 +16,33 @@
       <a class="page-back" href="./orders.html" data-order-link aria-label="返回"></a>
       <h1>确认缴费</h1>
     </header>
-    <section class="mini-amount">
-      <div class="mini-amount-card">
-        <div class="mini-amount-label">本期应付</div>
+    <div class="mini-scroll">
+      <section class="mini-amount">
+        <h2 class="mini-amount-label">本期应付</h2>
         <div class="mini-amount-value"><span>¥</span><strong data-field="amount"></strong></div>
-      </div>
-    </section>
-    <section class="mini-details">
-      <div class="mini-row"><span>订单编号</span><strong data-field="number"></strong></div>
-      <div class="mini-row"><span>商品名称</span><strong data-field="name"></strong></div>
-      <div class="mini-row"><span>本期到期日</span><strong data-field="secondDue"></strong></div>
-      <div class="mini-row"><span>缴费期数</span><strong data-field="billPeriod"></strong></div>
-    </section>
-    <section class="mini-bill-action">
+      </section>
+      <dl class="mini-details">
+        <div class="mini-row"><dt>商品名称</dt><dd data-field="name"></dd></div>
+        <div class="mini-row"><dt>订单编号</dt><dd data-field="number"></dd></div>
+        <div class="mini-row plan-amount">
+          <dt>缴费期数</dt>
+          <dd>
+            <button type="button" class="open-plan" data-dialog="records" data-field="billPeriod" aria-haspopup="dialog" title="查看缴费记录"></button>
+          </dd>
+        </div>
+        <div class="mini-row"><dt>本期到期日</dt><dd data-field="secondDue"></dd></div>
+      </dl>
+      <section class="mini-notes">
+        <h2>缴费说明</h2>
+        <ol>
+          <li>请确认本期账单金额和缴费期数。</li>
+          <li>支付成功后，本期账单将结清，系统不会重复扣款。</li>
+        </ol>
+      </section>
+    </div>
+    <footer class="mini-footer mini-bill-action">
       <button type="button" class="mini-button" data-submit="./bill-result.html" data-pending="提交中">立即支付</button>
-      <p>支付成功后，本期账单将结清，系统不会重复扣款。</p>
-    </section>
+    </footer>
   </main>
 </body>
 </html>

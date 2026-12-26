@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>我的订单 · 骑乐行</title>
+  <title>我的分期订单 · 骑乐行</title>
   <link rel="stylesheet" href="../../assets/css/ninebot.css">
-  <link rel="stylesheet" href="../../assets/css/mini-demo.css">
+  <link rel="stylesheet" href="../../assets/css/tower-mini.css">
   <link rel="stylesheet" href="../../assets/css/page-nav.css">
-  <link rel="stylesheet" href="../../assets/css/mini-home.css">
+  <link rel="stylesheet" href="../../assets/css/tower-home.css">
   <script defer src="../../assets/js/mini-home.js"></script>
   <script defer src="../../assets/js/ninebot.js"></script>
 </head>
@@ -17,39 +17,40 @@
       <a class="page-back" href="../../index.html" aria-label="返回演示首页"></a>
       <h1>骑乐行</h1>
     </header>
-    <section class="orders-hero">
-      <img src="../../assets/images/home/phone.png" alt="">
-      <h2>我的订单</h2>
-      <p>查看当前账号的订单和账单</p>
-    </section>
-    <div class="home-panels">
-      <section class="order-panel" aria-label="订单列表">
-        <div id="order-rows" aria-live="polite"></div>
-        <button type="button" class="expand-orders" aria-expanded="false" aria-controls="order-rows" hidden>
-          <span></span>
-        </button>
+    <div id="home" class="mini-scroll">
+      <section class="orders-hero">
+        <h2>我的分期订单</h2>
+        <p>查看与当前支付宝账号关联的订单</p>
       </section>
-      <section class="faq">
-        <h2>常见问题</h2>
-        <div>
-          <button aria-expanded="false" aria-controls="missing-order">为什么查不到我的订单？</button>
-          <div id="missing-order" aria-hidden="true">
-            <p>这里只显示与当前支付宝账号关联的分期订单。如果刚刚下单，请稍后再查看。</p>
+      <div class="home-panels">
+        <section class="order-panel" aria-label="订单列表">
+          <div id="order-rows" aria-live="polite"></div>
+          <button type="button" class="expand-orders" aria-expanded="false" aria-controls="order-rows" hidden>
+            <span></span>
+          </button>
+        </section>
+        <section class="faq">
+          <h2>常见问题</h2>
+          <div>
+            <button aria-expanded="false" aria-controls="missing-order">为什么查不到我的订单？</button>
+            <div id="missing-order" aria-hidden="true">
+              <p>这里只显示与当前支付宝账号关联的订单。如果刚刚下单，请稍后再查看。</p>
+            </div>
           </div>
-        </div>
-        <div>
-          <button aria-expanded="false" aria-controls="order-number">在哪里查看订单编号？</button>
-          <div id="order-number" aria-hidden="true">
-            <p>订单编号显示在商品名称下方。找不到某笔订单时，可点列表底部的展开按钮查看全部订单。</p>
+          <div>
+            <button aria-expanded="false" aria-controls="order-number">在哪里查看订单编号？</button>
+            <div id="order-number" aria-hidden="true">
+              <p>在订单列表中，商品名称下方可查看订单编号和下单时间。</p>
+            </div>
           </div>
-        </div>
-        <div>
-          <button aria-expanded="false" aria-controls="order-status">订单状态没有更新怎么办？</button>
-          <div id="order-status" aria-hidden="true">
-            <p>如果刚办理分期或完成缴费，请稍后重新进入「我的订单」查看最新状态。</p>
+          <div>
+            <button aria-expanded="false" aria-controls="order-status">订单状态没有更新怎么办？</button>
+            <div id="order-status" aria-hidden="true">
+              <p>如果订单状态刚刚发生变化，请稍后重新进入查看。</p>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
   </main>
 </body>
