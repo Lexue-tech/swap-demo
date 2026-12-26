@@ -1,13 +1,59 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>订单确认</title><link rel="stylesheet" href="../../assets/css/mini-demo.css"><link rel="stylesheet" href="../../assets/css/page-nav.css"></head><body><main class="mini-page mini-order"><header class="page-nav"><button type="button" class="page-back" onclick="history.back()" aria-label="返回"></button><h1>订单确认</h1></header><section class="mini-amount"><div class="mini-amount-card"><div class="mini-amount-label">合约总金额</div><div class="mini-amount-value"><span>¥</span><strong data-order="total">756.00</strong></div></div></section>
-<section class="mini-details"><div class="mini-row"><span>订单编号</span><strong data-order="orderNo"></strong></div><div class="mini-row"><span>商品名称</span><strong data-order="packageName"></strong></div><div class="mini-row"><span>商品金额</span><strong data-order="principal"></strong></div><div class="mini-row"><span>服务费</span><strong data-order="fee"></strong></div><div class="mini-row"><span>订单期数</span><strong data-order="period"></strong></div><div class="mini-row"><span>每期金额</span><strong data-order="periodAmount"></strong></div></section>
-<section class="mini-notes"><strong>办理说明</strong><ol><li>请确认套餐及费用信息，阅读服务协议后办理。</li><li>本次需支付首期费用 <span data-order="first"></span>元。</li><li>后续各期费用请按账单约定及时缴纳。</li></ol></section>
-<footer class="mini-footer">
-  <div class="mini-check">
-    <label><input id="agree-service" type="checkbox" aria-describedby="open-agreement">我已阅读并同意</label>
-    <button type="button" class="mini-link" id="open-agreement">《换电合约业务服务协议》</button>
-    <label for="agree-service" aria-hidden="true"></label>
-  </div>
-  <button type="button" class="mini-button" id="order-pay" disabled>我已知晓业务，去办理</button>
-</footer>
-<div class="mini-overlay" id="agreement-dialog" hidden><section class="mini-sheet" role="dialog" aria-modal="true" aria-label="换电合约业务服务协议"><div class="mini-sheet-head"><button type="button" id="close-agreement" aria-label="关闭协议">×</button></div><div class="mini-agreement" id="service-agreement"></div></section></div></main><script src="../../assets/js/app.js"></script><script src="../../assets/js/service-agreement.js"></script><script src="../../assets/js/mini-demo.js"></script></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>订单确认</title>
+  <link rel="stylesheet" href="../../assets/css/tower-mini.css">
+  <link rel="stylesheet" href="../../assets/css/page-nav.css">
+  <script defer src="../../assets/js/app.js"></script>
+  <script defer src="../../assets/js/service-agreement.js"></script>
+  <script defer src="../../assets/js/mini-demo.js"></script>
+</head>
+<body>
+  <main class="mini-page">
+    <header class="page-nav">
+      <button type="button" class="page-back" onclick="history.back()" aria-label="返回"></button>
+      <h1>订单确认</h1>
+    </header>
+    <div class="mini-scroll">
+      <section class="mini-amount">
+        <h2 class="mini-amount-label">合约总金额</h2>
+        <div class="mini-amount-value"><span>¥</span><strong data-order="total"></strong></div>
+      </section>
+      <dl class="mini-details">
+        <div class="mini-row"><dt>订单编号</dt><dd data-order="orderNo"></dd></div>
+        <div class="mini-row"><dt>商品名称</dt><dd data-order="packageName"></dd></div>
+        <div class="mini-row"><dt>商品金额</dt><dd data-order="principal"></dd></div>
+        <div class="mini-row"><dt>服务费</dt><dd data-order="fee"></dd></div>
+        <div class="mini-row"><dt>分期期数</dt><dd data-order="period"></dd></div>
+        <div class="mini-row"><dt>每期金额</dt><dd data-order="periodAmount"></dd></div>
+      </dl>
+      <section class="mini-notes">
+        <h2>办理说明</h2>
+        <ol>
+          <li>请确认商品及分期费用信息，阅读服务协议后办理。</li>
+          <li>本次需支付首期费用 <span data-order="first"></span>元。</li>
+          <li>后续各期费用请按账单约定及时缴纳。</li>
+        </ol>
+      </section>
+    </div>
+    <footer class="mini-footer">
+      <div class="mini-check">
+        <label><input id="agree-service" type="checkbox" aria-describedby="open-agreement" required>我已阅读并同意</label>
+        <button type="button" class="mini-link" id="open-agreement" aria-haspopup="dialog" aria-controls="agreement-dialog">《换电合约业务服务协议》</button>
+        <label for="agree-service" aria-hidden="true"></label>
+      </div>
+      <button type="button" class="mini-button" id="order-pay" disabled>我已知晓业务，去办理</button>
+    </footer>
+    <dialog id="agreement-dialog" aria-label="换电合约业务服务协议">
+      <section class="mini-sheet">
+        <header class="mini-sheet-head">
+          <button type="button" id="close-agreement" aria-label="关闭协议" autofocus>×</button>
+        </header>
+        <div class="mini-agreement" id="service-agreement" tabindex="0"></div>
+      </section>
+    </dialog>
+  </main>
+</body>
+</html>

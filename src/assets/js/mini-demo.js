@@ -52,14 +52,13 @@
   if (checkbox && orderButton && dialog) {
     bindCheckboxState(checkbox, () => { orderButton.disabled = !checkbox.checked; });
     document.getElementById('open-agreement').addEventListener('click', () => {
-      dialog.hidden = false;
-      document.body.classList.add('mini-dialog-open');
-      document.getElementById('close-agreement').focus();
+      dialog.showModal();
+      agreement.scrollTop = 0;
     });
-    const close = () => { dialog.hidden = true; document.body.classList.remove('mini-dialog-open'); document.getElementById('open-agreement').focus(); };
-    document.getElementById('close-agreement').addEventListener('click', close);
-    dialog.addEventListener('click', (event) => { if (event.target === dialog) close(); });
-    document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !dialog.hidden) close(); });
+    document.getElementById('close-agreement').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
     orderButton.addEventListener('click', () => {
       showSubmitting(orderButton, '办理中', './alipay-periodic.html', checkbox);
     });
@@ -69,46 +68,73 @@
     if (state === 'unavailable' || order.bill?.canPay === false) {
       billButton.disabled = true;
       billButton.textContent = '暂不可缴费';
-      document.querySelector('.mini-bill-action p').textContent =
-        '当前账单暂不可缴费，缴费窗口开始时间为\n2027-01-01 00:00:00。';
+      document.getElementById('payment-window').textContent =
+        '当前账单暂不可缴费，缴费窗口开始时间为 2027-01-01 00:00:00。';
     } else {
       billButton.addEventListener('click', () => {
         showSubmitting(billButton, '提交中', './bill-result.html?state=processing');
       });
     }
   }
+
   const title = document.getElementById('result-title');
   if (!title) return;
+
   const isBill = location.pathname.endsWith('bill-result.html');
-  const processing = state === 'processing';
-  const completed = state === 'completed';
   const icon = document.getElementById('result-icon');
   const description = document.getElementById('result-description');
   const details = document.getElementById('result-details');
   const back = document.getElementById('result-back');
-  if (processing) {
-    document.querySelector('.mini-page').classList.add('mini-processing');
+  back.addEventListener('click', () => go('../../index.html'));
+
+  if (state === 'processing') {
     icon.classList.add('is-waiting');
     title.textContent = isBill ? '支付处理中' : '办理中';
     description.textContent = '结果确认中，请稍候，页面将自动更新';
-    const hint = document.createElement('p'); hint.className = 'mini-result-hint'; hint.textContent = '如长时间未完成，请联系客服处理。';
-    description.after(hint);
-    details.remove();
-    back.parentElement.remove();
-    window.setTimeout(() => location.replace(location.pathname.split('/').pop()), 3000);
+    document.querySelector('.mini-result-hint').hidden = false;
+    details.hidden = true;
+    back.parentElement.hidden = true;
+    window.setTimeout(() => location.replace(location.pathname + location.hash), 3000);
     return;
   }
+
+  if (state === 'error') {
+    icon.classList.add('is-warning');
+    title.textContent = '结果查询失败';
+    description.textContent = '服务暂时不可用，请稍后重试';
+    details.hidden = true;
+    const retry = document.createElement('button');
+    retry.className = 'mini-button';
+    retry.textContent = '重试';
+    retry.addEventListener('click', () => showSubmitting(retry, '重试中', location.pathname + location.hash));
+    back.classList.add('outline');
+    back.before(retry);
+    return;
+  }
+
+  const completed = state === 'completed';
   icon.classList.toggle('is-warning', !completed);
-  title.textContent = isBill ? (completed ? '支付成功' : '账单已关闭') : (completed ? '办理成功' : '办理已取消');
-  description.textContent = isBill ? (completed ? '本期费用已缴清' : '账单已关闭，请返回铁塔 APP 查看') : (completed ? '首期费用已支付，换电服务已开通' : order.cancelReason || '未完成办理，请返回重新办理。');
-  const rows = isBill
-    ? [['订单编号', values.orderNo], ['商品名称', values.packageName], ['账单金额', `${values.billAmount}元`], ['缴费期数', values.billPeriod], ...(completed ? [['支付时间', '2027-01-14 10:30:00']] : [])]
-    : [['订单编号', values.orderNo], ['商品名称', values.packageName], ['合约总金额', `${values.total}元`], ['首期应付金额', `${values.first}元`], ['订单期数', values.period], ...(completed ? [['办理完成时间', '2026-11-15 10:30:00']] : [])];
+  const rows = [['订单编号', values.orderNo], ['商品名称', values.packageName]];
+  if (isBill) {
+    title.textContent = completed ? '支付成功' : '账单已关闭';
+    description.textContent = completed ? '本期费用已缴清' : '账单已关闭，如有疑问请联系商家';
+    rows.push(['账单金额', `${values.billAmount}元`], ['缴费期数', values.billPeriod]);
+    if (completed) rows.push(['支付时间', '2027-01-14 10:30:00']);
+  } else {
+    title.textContent = completed ? '办理成功' : '办理已取消';
+    description.textContent = completed ? '首期费用已支付，分期办理成功' : order.cancelReason || '未完成办理，请返回重新办理。';
+    rows.push(['合约总金额', `${values.total}元`], ['首期应付金额', `${values.first}元`], ['分期期数', values.period]);
+    if (completed) rows.push(['办理完成时间', '2026-11-15 10:30:00']);
+  }
+
   rows.forEach(([label, value]) => {
-    const row = document.createElement('div'); row.className = 'mini-row';
-    const name = document.createElement('span'); name.textContent = label;
-    const content = document.createElement('strong'); content.textContent = value;
-    row.append(name, content); details.append(row);
+    const row = document.createElement('div');
+    row.className = 'mini-row';
+    const name = document.createElement('dt');
+    name.textContent = label;
+    const content = document.createElement('dd');
+    content.textContent = value;
+    row.append(name, content);
+    details.append(row);
   });
-  back.addEventListener('click', () => go('../../index.html'));
 })();

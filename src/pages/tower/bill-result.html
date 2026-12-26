@@ -1,2 +1,32 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>缴费结果</title><link rel="stylesheet" href="../../assets/css/mini-demo.css"><link rel="stylesheet" href="../../assets/css/page-nav.css"></head><body><main class="mini-page"><header class="page-nav"><button class="page-back" type="button" onclick="history.back()" aria-label="返回"></button><h1>缴费结果</h1></header><section class="mini-result-heading"><div class="mini-status-icon" id="result-icon" aria-hidden="true"></div><h1 id="result-title"></h1><p id="result-description"></p></section><section class="mini-result-details" id="result-details"></section><div class="mini-result-action"><button class="mini-button" type="button" id="result-back">返回</button></div></main><script src="../../assets/js/app.js"></script><script src="../../assets/js/mini-demo.js"></script></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>缴费结果</title>
+  <link rel="stylesheet" href="../../assets/css/tower-mini.css">
+  <link rel="stylesheet" href="../../assets/css/page-nav.css">
+  <script defer src="../../assets/js/app.js"></script>
+  <script defer src="../../assets/js/mini-demo.js"></script>
+</head>
+<body>
+  <main class="mini-page">
+    <header class="page-nav">
+      <button type="button" class="page-back" onclick="history.back()" aria-label="返回"></button>
+      <h1>缴费结果</h1>
+    </header>
+    <div class="mini-scroll">
+      <section class="mini-result-heading" role="status">
+        <div class="mini-status-icon" id="result-icon" aria-hidden="true"></div>
+        <h2 id="result-title"></h2>
+        <p id="result-description"></p>
+      </section>
+      <p class="mini-result-hint" hidden>如长时间未完成，请联系客服处理。</p>
+      <dl class="mini-details" id="result-details"></dl>
+    </div>
+    <footer class="mini-footer mini-result-action">
+      <button class="mini-button" type="button" id="result-back">返回</button>
+    </footer>
+  </main>
+</body>
+</html>

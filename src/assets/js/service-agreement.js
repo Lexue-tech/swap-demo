@@ -10,7 +10,7 @@ const serviceAgreementHtml = `<h1 style="margin:0 0 20px;text-align:center;font-
 <h2 style="margin:24px 0 12px;font-size:16px;font-weight:bold;">3. 具体约定</h2>
 <p style="margin:0 0 12px;">3.1 您在办理换电合约业务当天，完成套餐签约并支付首期费用及综合服务费。</p>
 <p style="margin:0 0 12px;">3.2 在换电服务生效后于每月约定日期，您授权服务商根据本协议的约定对已授权的金额向支付宝发起划扣和终止等指令，并由支付宝进行相关操作。履约授权资金相关安排如下：</p>
-<table class="mini-package-table"><thead><tr>
+<div class="package-scroll"><table class="mini-package-table" aria-label="套餐费用"><thead><tr>
 <th scope="col">套餐名称</th>
 <th scope="col">套餐租金<br>（元）</th>
 <th scope="col">服务费<br>（元）</th>
@@ -24,7 +24,7 @@ const serviceAgreementHtml = `<h1 style="margin:0 0 20px;text-align:center;font-
 <td data-order="total"></td>
 <td data-order="periodCount"></td>
 <td data-order="first"></td>
-</tr></tbody></table>
+</tr></tbody></table></div>
 <h3 style="margin:16px 0 8px;font-weight:bold;">3.3 扣款</h3>
 <p style="margin:0 0 12px;">您已知晓应每月及时缴纳换电合约套餐费用。如您的账户余额低于应付的每月换电服务费和综合服务费，您同意并授权服务商对您授权支付宝账号发送划扣指令，并指示支付宝划扣对应资金，以补足您当月应付未付的换电服务费和综合服务费。如您未及时足额支付相关费用，铁塔能源有权停止向您提供换电服务。</p>
 <h2 style="margin:24px 0 12px;font-size:16px;font-weight:bold;">4. 违约及退款</h2>

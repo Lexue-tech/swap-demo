@@ -18,15 +18,16 @@
           <span class="status${active ? ' active' : ''}">${active ? '进行中' : '已结束'}</span>
         </header>
         <dl>
-          <dt>订单编号</dt><dd>${order.applicationNo}</dd>
-          <dt>下单时间</dt><dd>${order.createdAt}</dd>
+          <div class="mini-row"><dt>订单编号</dt><dd>${order.applicationNo}</dd></div>
+          <div class="mini-row"><dt>下单时间</dt><dd>${order.createdAt}</dd></div>
         </dl>
       </article>`;
   }
 
   function showHome(state) {
     authError.hidden = state !== 'auth-error';
-    home.hidden = state === 'auth-error';
+    document.getElementById('auth-actions').hidden = authError.hidden;
+    home.hidden = !authError.hidden;
     for (const panel of panels) panel.hidden = panel.id !== state;
     if (state === 'orders') renderOrderList(orders, orderRow);
   }
