@@ -443,7 +443,9 @@ const ninebotCatalog = [
   if (submit) {
     const consents = [...document.querySelectorAll('.mini-check input')];
     const confirming = !!submit.closest('.mini-order');
-    const syncControls = () => { submit.disabled = consents.some(input => !input.checked); };
+    const syncControls = () => {
+      submit.disabled = submit.hasAttribute('aria-busy') || consents.some(input => !input.checked);
+    };
     consents.forEach(input => { input.onchange = syncControls; });
     if (confirming) bindOrderConsents(syncControls);
     syncControls();
@@ -452,6 +454,8 @@ const ninebotCatalog = [
       syncControls();
     });
     submit.onclick = () => {
+      syncControls();
+      if (submit.disabled) return;
       submit.disabled = true;
       submit.setAttribute('aria-busy', 'true');
       consents.forEach(input => { input.disabled = true; });
