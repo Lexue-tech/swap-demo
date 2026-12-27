@@ -145,69 +145,6 @@ const ninebotCatalog = [
     document.querySelectorAll('[data-adjustment-only]').forEach(node => node.remove());
   }
   fillFields(fields);
-  const agreementKey = 'ninebot:agreement:' + order.number;
-  if (document.querySelector('[data-agreement-reading]')) {
-    const button = document.querySelector('#confirm-agreement');
-    const fromOrder = location.hash === '#order';
-    if (fromOrder) {
-      document.querySelector('.page-back').onclick = event => {
-        event.preventDefault();
-        history.back();
-      };
-    }
-    const requiredMs = 5000;
-    let elapsed = 0;
-    let visibleSince = null;
-    let timer;
-    const readMs = () => elapsed + (visibleSince === null ? 0 : performance.now() - visibleSince);
-    function update() {
-      const remaining = Math.max(0, Math.ceil((requiredMs - readMs()) / 1000));
-      button.disabled = remaining > 0;
-      button.textContent = remaining
-        ? `请阅读协议（${remaining}秒）`
-        : '我已阅读并同意';
-    }
-    function pause() {
-      if (visibleSince !== null) {
-        elapsed += performance.now() - visibleSince;
-        visibleSince = null;
-      }
-    }
-    function resume() {
-      if (visibleSince === null && document.visibilityState === 'visible') visibleSince = performance.now();
-    }
-    function start() {
-      clearInterval(timer);
-      elapsed = 0;
-      visibleSince = null;
-      resume();
-      update();
-      timer = setInterval(update, 100);
-    }
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'hidden') pause();
-      else resume();
-      update();
-    });
-    window.addEventListener('pagehide', () => { pause(); clearInterval(timer); });
-    window.addEventListener('pageshow', event => { if (event.persisted) start(); });
-    button.addEventListener('click', () => {
-      if (readMs() < requiredMs || button.disabled) return;
-      button.disabled = true;
-      clearInterval(timer);
-      try {
-        sessionStorage.setItem(agreementKey, 'accepted');
-      } catch {
-        button.textContent = '请允许浏览器存储后重试';
-        button.disabled = false;
-        return;
-      }
-      if (fromOrder) history.back();
-      else location.replace(orderUrl('./order-confirm.html' + location.hash));
-    });
-    start();
-    return;
-  }
   document.querySelectorAll('[data-product-image]').forEach(image => {
     image.src = order.image;
   });
@@ -386,8 +323,8 @@ const ninebotCatalog = [
     if (button) openSheet(button.dataset.dialog, button.dataset.index);
   });
 
-  const agreementDialog = document.querySelector('#agreement-dialog');
-  if (agreementDialog) {
+  function bindOrderConsents(syncControls) {
+    const agreementDialog = document.querySelector('#agreement-dialog');
     document.querySelector('#open-agreement').onclick = () => {
       agreementDialog.showModal();
       agreementDialog.querySelector('.rules-content').scrollTop = 0;
@@ -396,12 +333,9 @@ const ninebotCatalog = [
     agreementDialog.onclick = event => {
       if (event.target === agreementDialog) agreementDialog.close();
     };
-  }
 
-  function bindOrderConsents(syncControls) {
     const overdue = document.querySelector('#acknowledge-overdue');
     const authorization = document.querySelector('#overdue-authorization');
-    const service = document.querySelector('#agree-service');
     if (overdue) {
       overdue.onclick = event => {
         if (!overdue.checked) return;
@@ -417,26 +351,6 @@ const ninebotCatalog = [
         syncControls();
       };
     }
-    service.onclick = event => {
-      if (!service.checked) return;
-      event.preventDefault();
-      history.replaceState({ reading: true, overdue: !!overdue?.checked }, '');
-      location.assign(orderUrl('./agreement.html#order'));
-    };
-    window.addEventListener('pageshow', () => {
-      if (history.state?.reading) {
-        if (overdue) overdue.checked = history.state.overdue;
-        history.replaceState(null, '');
-      }
-      try {
-        if (sessionStorage.getItem(agreementKey) === 'accepted') {
-          sessionStorage.removeItem(agreementKey);
-          service.checked = true;
-        }
-      } catch {
-        service.checked = false;
-      }
-    });
   }
 
   const submit = document.querySelector('[data-submit]');

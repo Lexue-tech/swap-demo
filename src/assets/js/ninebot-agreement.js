@@ -1,4 +1,4 @@
-document.querySelector('.rules-content').innerHTML = `<h2 id="agreement-title" class="agreement-title" data-field="agreement"></h2>
+document.querySelector('.rules-content').innerHTML = `
 <p>本协议由您与河北乐学数字科技有限公司（以下简称“服务商”）订立，适用于您通过「优享分期」办理的本笔订单。</p>
 <p>请您在办理前仔细阅读本协议，尤其是有关<strong>分期金额、扣款日期、自动扣款授权<span data-vehicle-only hidden>及逾期锁车与车辆归还</span></strong>的条款。如有疑问，请在确认前向服务商咨询。</p>
 
@@ -41,7 +41,7 @@ document.querySelector('.rules-content').innerHTML = `<h2 id="agreement-title" c
 
 <h2>6. 用户确认</h2>
 <p>6.1 您确认已核对订单信息及分期计划，并同意按约定日期足额支付各期款项。</p>
-<p>6.2 您在协议阅读页点击「我已阅读并同意」，即表示您已阅读、理解并接受本协议条款。</p>
+<p>6.2 您在订单确认页勾选「我已阅读并同意」并点击「我已知晓业务，去办理」，即表示您已阅读、理解并接受本协议条款。</p>
 
 <section data-vehicle-only hidden>
   <h2>7. 逾期锁车及车辆归还规则</h2>
