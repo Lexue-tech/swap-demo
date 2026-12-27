@@ -51,13 +51,14 @@
       </section>
     </div>
     <footer class="mini-footer">
+      <!-- WebKit 从缓存返回时会在 pageshow 后重置禁用自动填充的复选框。 -->
       <div class="mini-check" data-vehicle-only hidden>
-        <label><input id="acknowledge-overdue" type="checkbox" aria-describedby="overdue-link" aria-haspopup="dialog" aria-controls="overdue-authorization" autocomplete="off" required>我已知晓</label>
+        <label><input id="acknowledge-overdue" type="checkbox" aria-describedby="overdue-link" aria-haspopup="dialog" aria-controls="overdue-authorization" required>我已知晓</label>
         <button type="button" class="mini-link" id="overdue-link" data-dialog="overdue" aria-haspopup="dialog">《逾期锁车及车辆归还规则》</button>
         <label for="acknowledge-overdue" aria-hidden="true"></label>
       </div>
       <div class="mini-check">
-        <label><input id="agree-service" type="checkbox" aria-describedby="open-agreement" autocomplete="off" required>我已阅读并同意</label>
+        <label><input id="agree-service" type="checkbox" aria-describedby="open-agreement" required>我已阅读并同意</label>
         <button type="button" class="mini-link" id="open-agreement" aria-haspopup="dialog" aria-controls="agreement-dialog">《<span data-field="agreement"></span>》</button>
         <label for="agree-service" aria-hidden="true"></label>
       </div>
