@@ -1,4 +1,4 @@
-// 门店、收银台、小程序和支付宝签约页共用商品数据。链接中只传商品标识。
+// 门店、收银台、小程序和支付宝签约页共用商品数据，金额按商品和期数计算。
 const ninebotCatalog = [
   {
     id: 'm5-100', number: 'NB122301', model: 'M5 100', badge: '头号旗舰',
@@ -42,13 +42,31 @@ const ninebotCatalog = [
 
 (() => {
   const params = new URLSearchParams(location.search);
-  const productId = params.get('product');
+  const signedOrderKey = 'ninebot:signed';
+  // 仅从首页进入主动缴费时沿用最近办成的订单，单页预览仍使用默认示例。
+  let selection = params;
+  if (location.hash === '#pay-bill' && !location.search && document.querySelector('.orders')) {
+    try {
+      const signed = sessionStorage.getItem(signedOrderKey);
+      if (signed) selection = new URLSearchParams(signed);
+    } catch {
+      // 禁用存储时使用默认示例。
+    }
+  }
+  const productId = selection.get('product');
   const product = ninebotCatalog.find(item => item.id === productId) || ninebotCatalog[0];
   const store = '9号电动车（天宁寺店）';
+  // 换电后台 InterestRateUtils 按总期数确定整单费率，单位为基点。
+  const feeRateBps = { 3: 355, 6: 550, 12: 950 };
+  const periodOptions = Object.keys(feeRateBps).map(Number);
+  const requestedPeriods = Number(selection.get('periods'));
+  const periods = periodOptions.includes(requestedPeriods) ? requestedPeriods : 12;
+  const order = { ...product, store, periods, start: '2026-12-23' };
 
-  function orderUrl(path) {
+  function orderUrl(path, count = periods) {
     const url = new URL(path, location.href);
     url.searchParams.set('product', product.id);
+    url.searchParams.set('periods', count);
     return url.href;
   }
 
@@ -56,7 +74,8 @@ const ninebotCatalog = [
     link.href = orderUrl(link.href);
   });
   // 缴费预览用锚点定位操作区，因此也支持查询参数标识预览入口。
-  if (location.hash === '#preview' || params.has('preview')) {
+  const preview = location.hash === '#preview' || params.has('preview');
+  if (preview) {
     document.querySelectorAll('.page-back, .store-nav a, .checkout-nav a').forEach(back => {
       back.href = './preview.html';
       back.setAttribute('aria-label', '返回单页预览');
@@ -71,9 +90,6 @@ const ninebotCatalog = [
 
   if (document.querySelector('.store-nav')) return fillFields({ store });
 
-  // 换电后台 InterestRateUtils 按总期数确定整单费率，单位为基点。
-  const feeRateBps = { 3: 355, 6: 550, 12: 950 };
-  const order = { ...product, store, periods: 12, start: '2026-12-23' };
   const secondPaymentAt = '2027-01-20 10:30:00';
   const formatFen = fen => (fen / 100).toFixed(2);
 
@@ -104,7 +120,8 @@ const ninebotCatalog = [
     return { principalFen, feeFen, totalFen, bills };
   }
 
-  const { principalFen, feeFen, totalFen, bills } = buildPlan(order);
+  const plan = buildPlan(order);
+  const { principalFen, feeFen, totalFen, bills } = plan;
   const pendingOrder = { ...order, bills, current: 2, paidCount: 1 };
   const amount = formatFen(bills[0].fen);
   const payment = '¥' + amount;
@@ -113,16 +130,13 @@ const ninebotCatalog = [
   const terms = order.periods + '期';
   const savingFen = Math.round(order.original * 100) - principalFen;
   const saving = '¥' + (savingFen / 100);
-  const plan = hasAdjustment
-    ? `前${order.periods - 1}期${amount}元/期，后1期${finalAmount}元/期`
-    : `${amount}元/期`;
   const agreement = order.model ? '购车分期服务协议' : '分期服务协议';
   const billingDay = new Date(order.start).getUTCDate();
   const periodAmount = hasAdjustment
     ? `前${order.periods - 1}期每期${amount}元，末期${finalAmount}元`
     : `每期应付${amount}元`;
   const fields = {
-    ...order, payment, amount, terms, saving, plan, agreement, billingDay,
+    ...order, payment, amount, terms, saving, agreement, billingDay,
     price: '¥' + order.price,
     original: '¥' + order.original,
     discount: '-' + saving,
@@ -152,30 +166,47 @@ const ninebotCatalog = [
   const checkout = document.querySelector('#checkout');
   if (checkout) {
     if (!order.model) document.querySelector('.goods-poster').classList.add('simple');
+    const options = checkout.querySelector('#installment-options');
+    options.innerHTML = periodOptions.map(count => {
+      const option = count === periods ? plan : buildPlan({ ...order, periods: count });
+      const first = formatFen(option.bills[0].fen);
+      return `<label>
+        <input type="radio" name="periods" value="${count}" data-first="${first}" ${count === periods ? 'checked' : ''}>
+        <strong>${count}期</strong>
+        <span>首期 <b>¥${first}</b></span>
+        <small>总服务费 ¥${formatFen(option.feeFen)}</small>
+      </label>`;
+    }).join('');
     const isInstallment = () => checkout.elements.payment.value === 'installment';
     const label = checkout.querySelector('#checkout-label');
     const buttonAmount = checkout.querySelector('#checkout-amount');
     function updateCheckout() {
       const installment = isInstallment();
+      options.hidden = !installment;
       label.textContent = installment ? '首期支付' : '立即支付';
-      buttonAmount.textContent = installment ? payment : fields.price;
+      buttonAmount.textContent = installment ? '¥' + options.querySelector(':checked').dataset.first : fields.price;
     }
     updateCheckout();
-    checkout.addEventListener('change', updateCheckout);
+    checkout.addEventListener('change', event => {
+      updateCheckout();
+      if (event.target.name === 'periods') {
+        history.replaceState(history.state, '', orderUrl(location.href, event.target.value));
+      }
+    });
     window.addEventListener('pageshow', updateCheckout);
     checkout.onsubmit = event => {
       event.preventDefault();
-      if (isInstallment()) location.assign(orderUrl('./order-confirm.html'));
+      if (isInstallment()) location.assign(orderUrl('./order-confirm.html', checkout.elements.periods.value));
     };
     return;
   }
 
   // 浏览器后退会恢复原列表，不会经过成功页的 ?paid=2 返回链接。
-  const paymentKey = 'ninebot:paid:' + order.number;
+  const paymentKey = `ninebot:paid:${order.number}:${periods}`;
 
-  function recordPayment() {
+  function saveSession(key, value) {
     try {
-      sessionStorage.setItem(paymentKey, '2');
+      sessionStorage.setItem(key, value);
     } catch {
       // 存储不可用时仍允许完成模拟支付。
     }
@@ -186,7 +217,7 @@ const ninebotCatalog = [
     try {
       if (!history.state?.paid) {
         // 新列表开启一轮演示，刷新和后退则沿用当前历史记录。
-        history.replaceState({ ...history.state, paid: 1 }, '');
+        history.replaceState({ ...history.state, paid: 1 }, '', selection === params ? location.href : orderUrl(location.href));
         sessionStorage.removeItem(paymentKey);
       } else if (sessionStorage.getItem(paymentKey) === '2') {
         history.replaceState({ ...history.state, paid: 2 }, '');
@@ -202,7 +233,7 @@ const ninebotCatalog = [
   function sampleOrders(paidCount) {
     const [settled, paid] = ninebotCatalog.filter(item => item.model && item !== product);
     const settledStart = '2025-05-20';
-    const paidPlan = buildPlan({ ...paid, periods: order.periods, start: order.start });
+    const paidPlan = buildPlan({ ...paid, periods: 12, start: order.start });
     const settledPlan = buildPlan({ ...settled, periods: 12, start: settledStart });
     const paidDate = secondPaymentAt.slice(0, 10);
     if (paidCount === 2) bills[1].paidDate = paidDate;
@@ -377,7 +408,10 @@ const ninebotCatalog = [
       submit.textContent = submit.dataset.pending;
       const target = orderUrl(submit.dataset.submit);
       const timer = setTimeout(() => {
-        if (submit.closest('.mini-bill-action')) recordPayment();
+        if (submit.closest('.mini-bill-action')) saveSession(paymentKey, '2');
+        if (!preview && submit.dataset.submit === './order-result.html') {
+          saveSession(signedOrderKey, new URL(target).search);
+        }
         if (confirming) location.assign(target);
         else location.replace(target);
       }, 500);

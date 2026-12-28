@@ -66,16 +66,18 @@
     </details>
 
     <form id="checkout">
-      <section class="card payment-options" role="radiogroup" aria-label="支付方式">
-        <label>
-          <img src="../../assets/icons/alipay-circle.svg" alt="">支付宝支付
-          <input type="radio" name="payment" value="alipay">
-        </label>
-        <label>
-          <img src="../../assets/images/qilexing-logo.png" alt="">优享分期
-          <input type="radio" name="payment" value="installment" checked aria-describedby="installment-plan">
-          <small id="installment-plan" data-field="plan" aria-hidden="true"></small>
-        </label>
+      <section class="card payment-card">
+        <div class="payment-options" role="radiogroup" aria-label="支付方式">
+          <label>
+            <img src="../../assets/icons/alipay-circle.svg" alt="">支付宝支付
+            <input type="radio" name="payment" value="alipay">
+          </label>
+          <label>
+            <img src="../../assets/images/qilexing-logo.png" alt="">优享分期
+            <input type="radio" name="payment" value="installment" checked aria-controls="installment-options">
+          </label>
+        </div>
+        <div class="term-options" id="installment-options" role="radiogroup" aria-label="分期期数"></div>
       </section>
       <footer class="dock">
         <button class="primary orange" type="submit" aria-live="polite" aria-atomic="true">
