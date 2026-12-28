@@ -329,18 +329,29 @@ del { color: #8a8e95; font-size: .86em; font-weight: 400; }
   .payment-options label { gap: .4em; }
 }
 .term-options {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .5em;
+  --term-gap: .5em;
+  position: relative;
+  display: flex;
+  gap: var(--term-gap);
   padding-bottom: 1em;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 }
+.term-options::-webkit-scrollbar { display: none; }
 .term-options label {
   position: relative;
+  /* 扣除两处间距后，一屏显示两张半卡片。 */
+  flex: 1 0 calc((100% - 2 * var(--term-gap)) / 2.5);
+  min-width: max-content;
+  scroll-snap-align: start;
   display: grid;
   place-content: center;
   justify-items: center;
-  gap: .28em;
-  min-height: 6.85em;
+  gap: .3em;
+  min-height: 5.15em;
+  padding: .5em .4em 0;
   border: 1px solid transparent;
   border-radius: .72em;
   background: #f6f7f9;
@@ -348,11 +359,9 @@ del { color: #8a8e95; font-size: .86em; font-weight: 400; }
   cursor: pointer;
 }
 .term-options input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
-.term-options strong { font-size: 1.2em; font-weight: 600; }
-.term-options span { font-size: .82em; }
-.term-options b { font-size: 1.32em; font-weight: 600; letter-spacing: -.02em; }
-.term-options small { font-size: .78em; color: #777; }
-.term-options label:has(:focus-visible) { outline: 2px solid var(--orange); outline-offset: 2px; }
+.term-options strong { font-size: .97em; font-weight: 550; letter-spacing: -.02em; word-spacing: -.1em; }
+.term-options small { font-size: max(10px, .81em); letter-spacing: -.01em; color: #777; }
+.term-options label:has(:focus-visible) { outline: 2px solid var(--orange); outline-offset: -3px; }
 .term-options label:has(:checked) {
   color: #eb4d1e;
   background: #fff5ef;
@@ -368,22 +377,22 @@ del { color: #8a8e95; font-size: .86em; font-weight: 400; }
 .term-options label:has(:checked)::before {
   top: -1px;
   right: -1px;
-  width: 1.45em;
-  height: 1.28em;
+  width: 1.32em;
+  height: 1.15em;
   border-radius: 0 .72em 0 .72em;
   background: var(--orange);
 }
 .term-options label:has(:checked)::after {
-  top: .25em;
-  right: .28em;
-  width: .57em;
-  height: .29em;
+  top: .21em;
+  right: .25em;
+  width: .52em;
+  height: .26em;
   border: solid white;
   border-width: 0 0 2px 2px;
   transform: rotate(-45deg);
 }
 @media (max-height: 710px) {
-  .term-options label { min-height: 5.6em; gap: .15em; }
+  .term-options label { min-height: 4.7em; }
   .term-options { padding-bottom: .75em; }
 }
 .dock {

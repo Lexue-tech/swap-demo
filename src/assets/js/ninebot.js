@@ -56,8 +56,8 @@ const ninebotCatalog = [
   const productId = selection.get('product');
   const product = ninebotCatalog.find(item => item.id === productId) || ninebotCatalog[0];
   const store = '9号电动车（天宁寺店）';
-  // 换电后台 InterestRateUtils 按总期数确定整单费率，单位为基点。
-  const feeRateBps = { 3: 355, 6: 550, 12: 950 };
+  // 整单费率以基点计。6、12 期沿用换电后台费率，24、36 期暂按 12 期月均费率估算，仅用于演示。
+  const feeRateBps = { 6: 550, 12: 950, 24: 1900, 36: 2850 };
   const periodOptions = Object.keys(feeRateBps).map(Number);
   const requestedPeriods = Number(selection.get('periods'));
   const periods = periodOptions.includes(requestedPeriods) ? requestedPeriods : 12;
@@ -106,7 +106,8 @@ const ninebotCatalog = [
     const principalFen = Math.round(price * 100);
     const feeFen = divideHalfEven(principalFen * feeRateBps[periods], 10000);
     const totalFen = principalFen + feeFen;
-    const periodFen = divideHalfEven(principalFen, periods) + divideHalfEven(feeFen, periods);
+    const periodFeeFen = divideHalfEven(feeFen, periods);
+    const periodFen = divideHalfEven(principalFen, periods) + periodFeeFen;
     const lastPeriodFen = totalFen - periodFen * (periods - 1);
     const bills = Array.from({ length: periods }, (_, index) => {
       const date = new Date(start);
@@ -117,7 +118,7 @@ const ninebotCatalog = [
         fen: index === periods - 1 ? lastPeriodFen : periodFen,
       };
     });
-    return { principalFen, feeFen, totalFen, bills };
+    return { principalFen, feeFen, periodFeeFen, totalFen, bills };
   }
 
   const plan = buildPlan(order);
@@ -172,9 +173,8 @@ const ninebotCatalog = [
       const first = formatFen(option.bills[0].fen);
       return `<label>
         <input type="radio" name="periods" value="${count}" data-first="${first}" ${count === periods ? 'checked' : ''}>
-        <strong>${count}期</strong>
-        <span>首期 <b>¥${first}</b></span>
-        <small>总服务费 ¥${formatFen(option.feeFen)}</small>
+        <strong>¥${first} × ${count}期</strong>
+        <small>服务费 ¥${formatFen(option.periodFeeFen)}/期</small>
       </label>`;
     }).join('');
     const isInstallment = () => checkout.elements.payment.value === 'installment';
@@ -182,9 +182,15 @@ const ninebotCatalog = [
     const buttonAmount = checkout.querySelector('#checkout-amount');
     function updateCheckout() {
       const installment = isInstallment();
+      const selected = options.querySelector(':checked');
       options.hidden = !installment;
       label.textContent = installment ? '首期支付' : '立即支付';
-      buttonAmount.textContent = installment ? '¥' + options.querySelector(':checked').dataset.first : fields.price;
+      buttonAmount.textContent = installment ? '¥' + selected.dataset.first : fields.price;
+      if (!installment || options.scrollWidth <= options.clientWidth) return;
+      const card = selected.closest('label');
+      if (card.offsetLeft < options.scrollLeft || card.offsetLeft + card.offsetWidth > options.scrollLeft + options.clientWidth) {
+        options.scrollLeft = card.offsetLeft;
+      }
     }
     updateCheckout();
     checkout.addEventListener('change', event => {
@@ -329,11 +335,11 @@ const ninebotCatalog = [
         <p>在支付宝进入「芝麻信用」中的「芝麻GO」，找到「${order.name} 优享分期」，查看退出方式。</p>
         <p>提前退出需退回已享优惠。完成全部 ${terms}后，无需退回优惠。</p>`],
       zhima: () => ['芝麻GO服务使用须知', `
-        <p>您授权乐学数科查询您的芝麻信用评估结果，用于确认您能否参与「${order.name} 优享分期」。</p>
+        <p>您授权河北乐学数字科技有限公司查询您的芝麻信用评估结果，用于确认您能否参与「${order.name} 优享分期」。</p>
         <p>开通后，您可先享受 ${saving} 优惠，并承诺连续履约 ${terms}。首期支付 ${payment}，后续每月 ${billingDay} 日按计划扣款。</p>
         <p>若提前退出，需退回截至当期已享受的优惠。</p>`],
       authorization: () => ['付款授权服务协议', `
-        <p>您同意开通芝麻GO周期扣款，授权支付宝向乐学数科支付「${order.name}」首期费用 ${payment}，并按扣款计划支付后续 ${fields.remaining} 期费用。</p>
+        <p>您同意开通芝麻GO周期扣款，授权支付宝向河北乐学数字科技有限公司支付「${order.name}」首期费用 ${payment}，并按扣款计划支付后续 ${fields.remaining} 期费用。</p>
         <p>本订单${periodAmount}。自 ${fields.secondDue} 起，每月 ${billingDay} 日扣款。已主动缴清的账单不会重复扣款。</p>`],
     };
     const [title, body] = sheets[key]();
